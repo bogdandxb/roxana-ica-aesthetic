@@ -4,8 +4,8 @@
 export const CHAT_CONTACT = {
   whatsappUrl: 'https://wa.me/40771569093',
   whatsappLabel: '0771 569 093',
-  instagramUrl: 'https://www.instagram.com/roxana_ica_brasov',
-  instagramLabel: '@roxana_ica_brasov',
+  instagramUrl: 'https://www.instagram.com/roxana_ica_aesthetic/',
+  instagramLabel: '@roxana_ica_aesthetic',
 };
 
 export const CHAT_TEXTS = {

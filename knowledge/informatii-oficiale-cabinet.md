@@ -17,7 +17,7 @@ Plata se poate face cash, cu cardul (POS) sau prin transfer bancar.
 Ședințele se pot reprograma. Pentru reprogramare, clienta îi scrie Roxanei pe WhatsApp.
 
 ## Poze și video before / after
-Pozele și video-urile cu rezultate (before / after) și cu procedurile se găsesc pe Instagram: @roxana_ica_brasov.
+Pozele și video-urile cu rezultate (before / after) și cu procedurile se găsesc pe Instagram: @roxana_ica_aesthetic.
 
 ## Tratamentele faciale — cum se desfășoară (confirmat 10 noiembrie 2026)
 - Fiecare protocol facial începe cu o analiză a pielii realizată cu tehnologia Skin Analyzer. Ea permite evaluarea caracteristicilor și nevoilor pielii înainte de alegerea și adaptarea etapelor tratamentului.

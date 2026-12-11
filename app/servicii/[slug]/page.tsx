@@ -166,6 +166,19 @@ function RelatedServices({ slug }: { slug: string }) {
   );
 }
 
+// Buton din partea de sus a paginii care duce direct la lista de prețuri (aflată mai jos, după galerie).
+function PricesAnchor() {
+  return (
+    <a
+      href="#preturi"
+      className="btn-gold text-center"
+      style={{ fontFamily: 'var(--font-montserrat)' }}
+    >
+      Vezi tratamentele și prețurile ↓
+    </a>
+  );
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = services.find(s => s.slug === slug);
@@ -307,6 +320,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <p className="text-[#7A6F66] max-w-md leading-relaxed text-sm" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 300 }}>
                 {service.description}
               </p>
+              {prices && <PricesAnchor />}
             </div>
             <div className="flex justify-center md:justify-end">
               <div className="relative w-full md:max-w-[520px]">
@@ -379,6 +393,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <p className="text-[#7A6F66] max-w-2xl leading-relaxed text-sm" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 300 }}>
                 {service.description}
               </p>
+              {prices && <PricesAnchor />}
             </>
           )}
 
@@ -553,7 +568,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       {/* Prețuri */}
       {prices && (
-        <section className="py-20 px-6 bg-[#E8E1D8]">
+        <section id="preturi" className="py-20 px-6 bg-[#E8E1D8] scroll-mt-24">
           <div className="max-w-4xl mx-auto">
             <div className="flex flex-col items-center text-center gap-5 mb-12">
               <h2 className="text-4xl text-[#4A403A]" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300 }}>
@@ -565,7 +580,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {/* Ședință unică */}
             {prices.single && (
               <div className="mb-12">
-                {prices.packages && (
+                {prices.singleTitle ? (
+                  <>
+                    <h3 className="text-2xl text-[#4A403A] mb-2 text-center" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300 }}>
+                      {prices.singleTitle}
+                    </h3>
+                    <div className="gold-line mb-6" />
+                  </>
+                ) : prices.packages && (
                   <h3 className="text-xl text-[#4A403A] mb-6" style={{ fontFamily: 'var(--font-cormorant)' }}>
                     Ședință Unică
                   </h3>

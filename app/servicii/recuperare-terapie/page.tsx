@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Recuperare & Terapie Corporală | Roxana Ica Aesthetic',
+  title: 'Recuperare & Terapie Corporală Brașov | Roxana Ica Aesthetic',
   description: 'Terapie Tecar 448 kHz și Masaj Terapeutic cu Vibrații G5 — recuperare profundă, relaxare musculară și remodelare corporală în Brașov.',
 };
 

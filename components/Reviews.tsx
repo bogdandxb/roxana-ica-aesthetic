@@ -1,12 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { GOOGLE_REVIEW_URL } from '@/lib/google-review';
+import { GOOGLE_PROFILE_URL, GOOGLE_REVIEW_URL } from '@/lib/google-review';
 
 const reviews = [
   { name: 'Carmen Laura Rebei', text: 'Recomand cu căldură serviciile Roxanei deoarece rezultatele s-au văzut încă de la prima ședință de epilare. Pielea a devenit din ce în ce mai fină și pot spune că am scăpat de foliculită. Profesionalismul și pasiunea de care dă dovadă, mă motivează să revin cu plăcere, de fiecare dată!' },
   { name: 'Andrada Vîlcu', text: 'A fost una dintre cele mai bune decizii pe care le-am luat pentru mine. Acum pot spune că mă bucur de o piele mult mai fină, fără grija epilatului constant, fără iritații și fără stres. Recomand cu drag oricărei persoane care își dorește confort și mai multă încredere în sine.' },
-  { name: 'Roxana Păncescu', text: 'O recomand din tot sufletul pe Roxi, adevărata vindecătoare a tenului meu! Am trecut prin numeroși dermatologi fără niciun rezultat real. De când am ajuns la Roxi, totul s-a schimbat. Încă de la prima ședință, rezultatele au fost vizibile. Pentru mine, Roxi este cel mai bun dermatolog al pielii.' },
   { name: 'Tamara Trifan', text: 'Nu este doar talentată, ci este cea mai pasionată persoană pe care o cunosc în acest domeniu. Mi-a curățat fața de pete pigmentare vechi de peste 20 ani. Acum tenul meu radiază, nu mai am complexe și am trecut de la fond de ten cu acoperire mare la bb cream și nimic altceva.' },
   { name: 'Roxana B', text: 'Roxana pune devotament, pasiune și profesionalism în ceea ce face. O recomand tuturor femeilor care își doresc mai multă încredere în sine și o schimbare semnificativă!' },
   { name: 'Monica Coman', text: 'Pot spune cu încredere că a fost o alegere excelentă. Experiența a fost de fiecare dată impecabilă și m-a cucerit din prima clipă! Este extrem de atentă la detalii. M-am simțit răsfățată, relaxată și cu o piele mai luminoasă ca niciodată!' },
@@ -48,7 +47,6 @@ const googleReviews = [
   { name: 'Mirela Ciobota', text: 'Am fost la Roxana pentru epilare definitivă și pot spune că, începând cu a treia ședință, rezultatele chiar s-au simțit – părul a crescut vizibil mai rar și mai fin. …' },
   { name: 'Karla Zamfir', text: 'Roxana este o cosmeticiană foarte bună, cu cunoștințe solide atât în cosmetică, cât și în medicină.' },
   { name: 'Raluca Danca', text: 'Experiența avută de fiecare dată când intru în cabinetul Roxanei este la superlativ, profesionalismul este la un nivel foarte înalt, îmi plac foarte mult produsele și tehnica pe care o folosește la tratamentele faciale, este prima cosmeticiana la care nu mă doare absolut nimic în timpul tratamentelor faciale. Rezultatele la epilarea definitivă se văd de la prima ședință, are cele mai performante și moderne aparate. Revin de fiecare dată cu drag.' },
-  { name: 'Mirela Kornfeld', text: 'Roxy, draga mea, vreau să-ți spun cât de încântată am fost de experiența mea la tine! 💖 Pe lângă faptul că ai o mână incredibil de ușoară, mi-a plăcut foarte mult grija cu care ai făcut totul. Faptul că mi-ai aplicat crema anestezică înainte a făcut ca procedura să fie pentru mine absolut fără durere. Nu am simțit nimic, nimic, nimic! 😂💖 Nici când ai introdus acul, nici soluția. Iar rezultatul m-a încântat și mai mult! 💖 Am plecat de la tine foarte mulțumită, iar faptul că după aproximativ două ore aproape că nu se mai vedea nimic din inflamația provocată de ace m-a surprins plăcut. Îți mulțumesc pentru delicatețea, răbdarea și atenția cu care lucrezi! Se vede că pui suflet în ceea ce faci și, mai ales, că îți pasă ca omul din fața ta să se simtă bine și în siguranță. 🥰' },
   { name: 'Maria Clinciu', text: 'Am 66 de ani și vin cu drag la Roxana de ceva timp. Sunt foarte mulțumită de tratamente și de rezultatele pe care le văd. Am încredere în recomandările ei și revin de fiecare dată cu drag.' },
   { name: 'Andrada Vilcu', text: 'Vreau să îți mulțumesc din suflet pentru tot ceea ce faci și pentru modul în care reușești să transmiți informația. Cursul tău nu este doar despre cosmetică, ci despre încredere, profesionalism și atenția la detalii care fac cu adevărat diferența. Am avut extrem de multe de învățat de la tine, iar fiecare sesiune mi-a oferit claritate, inspirație și motivația de a deveni mai bună în ceea ce fac. Modul tău de a explica este nu doar profesionist, ci și foarte cald și autentic, ceea ce face ca tot procesul de învățare să fie plăcut și eficient. Se vede pasiunea ta pentru acest domeniu în fiecare detaliu, iar dedicarea ta este cu adevărat remarcabilă. Pentru mine, acest curs a fost mai mult decât o experiență de învățare a fost un pas important în dezvoltarea mea. Îți sunt recunoscătoare pentru tot și mă bucur enorm că am avut ocazia să învăț de la tine. 🤍' },
   { name: 'Roxana', text: 'Am întâlnit-o pe Roxana la sală, mi-a oferit ajutorul ei și mi-am dat seama cu timpul că este o femeie devotată, disciplinată și plină de pasiune, care nu se dă bătută. Îmi pun încrederea în ea la fiecare ședință și mă face să înțeleg că orice se poate, dacă îți dorești si crezi în propriile puteri. Nu te naști cu încrederea de sine, ci o dobândești cu fiecare efort pe care îl depui pentru tine. 🫶' },
@@ -79,7 +77,7 @@ function ReviewCard({ review, onOpen }: { review: Review; onOpen: (r: Review) =>
 
   return (
     <div
-      className="flex-shrink-0 w-80 bg-white p-6 flex flex-col gap-4 border border-[#E8E1D8]"
+      className="flex-shrink-0 w-[82vw] max-w-80 snap-start bg-white p-6 flex flex-col gap-4 border border-[#E8E1D8]"
       style={{ boxShadow: '0 2px 20px rgba(74,64,58,0.06)' }}
     >
       <ReviewHeader review={review} />
@@ -164,9 +162,14 @@ function ReviewModal({ review, onClose }: { review: Review; onClose: () => void 
 }
 
 export default function Reviews() {
-  const doubled = [...allReviews, ...allReviews];
   const [openReview, setOpenReview] = useState<Review | null>(null);
   const closeModal = useCallback(() => setOpenReview(null), []);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const scrollByCards = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.9, 1040), behavior: 'smooth' });
+  };
 
   return (
     <section id="recenzii" className="py-24 bg-[#F8F6F2] overflow-hidden">
@@ -182,34 +185,64 @@ export default function Reviews() {
           <div className="flex gap-1">
             {[1,2,3,4,5].map(s => <span key={s} className="text-[#C6A769] text-lg">★</span>)}
           </div>
+          <a
+            href={GOOGLE_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#7A6F66] hover:text-[#B8952A] text-sm transition-colors underline underline-offset-4"
+            style={{ fontFamily: 'var(--font-montserrat)' }}
+          >
+            Rating 5,0 pe Google — vezi toate recenziile
+          </a>
         </div>
       </div>
 
       <style>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .marquee-track {
-          display: flex;
-          gap: 24px;
-          animation: marquee 105s linear infinite;
-          width: max-content;
-        }
-        .marquee-track:hover {
-          animation-play-state: paused;
-        }
+        .reviews-track { scrollbar-width: none; }
+        .reviews-track::-webkit-scrollbar { display: none; }
       `}</style>
 
-      <div className="overflow-hidden">
-        <div className="marquee-track">
-          {doubled.map((review, i) => (
-            <ReviewCard key={i} review={review} onOpen={setOpenReview} />
+      {/* Bandă derulabilă cu degetul (sau cu săgețile pe calculator): carduri întregi, fiecare recenzie o singură dată */}
+      <div className="relative max-w-7xl mx-auto">
+        <div
+          ref={trackRef}
+          className="reviews-track flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory px-4 md:px-6 pb-2 scroll-px-4 md:scroll-px-6"
+        >
+          {allReviews.map((review, i) => (
+            <ReviewCard key={`${review.source}-${i}`} review={review} onOpen={setOpenReview} />
           ))}
         </div>
+        <div className="hidden md:flex justify-center gap-4 mt-8">
+          <button
+            onClick={() => scrollByCards(-1)}
+            aria-label="Recenziile anterioare"
+            className="w-11 h-11 border border-[#C6A769] text-[#C6A769] hover:bg-[#C6A769] hover:text-white transition-colors"
+          >
+            ←
+          </button>
+          <button
+            onClick={() => scrollByCards(1)}
+            aria-label="Recenziile următoare"
+            className="w-11 h-11 border border-[#C6A769] text-[#C6A769] hover:bg-[#C6A769] hover:text-white transition-colors"
+          >
+            →
+          </button>
+        </div>
+        <p className="md:hidden text-center text-[#7A6F66] text-xs mt-4" style={{ fontFamily: 'var(--font-montserrat)' }}>
+          Glisează pentru mai multe recenzii →
+        </p>
       </div>
 
-      <div className="flex justify-center mt-14 px-6">
+      <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-12 px-6">
+        <a
+          href={GOOGLE_PROFILE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-outline text-center"
+          style={{ fontFamily: 'var(--font-montserrat)' }}
+        >
+          Vezi recenziile pe Google
+        </a>
         <a
           href={GOOGLE_REVIEW_URL}
           target="_blank"

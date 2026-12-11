@@ -76,7 +76,7 @@ export default function Contact() {
               <span className="text-[#C6A769] text-sm tracking-widest uppercase" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>Social Media</span>
               <div className="flex gap-4">
                 <a
-                  href="https://www.instagram.com/roxana_ica_brasov?igsh=MTQ1ZnBjbjEydGUxMQ=="
+                  href="https://www.instagram.com/roxana_ica_aesthetic/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#7A6F66] hover:text-[#C6A769] transition-colors text-xs tracking-widest uppercase border-b border-[#E8E1D8] hover:border-[#C6A769] pb-0.5"

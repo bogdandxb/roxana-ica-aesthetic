@@ -75,6 +75,7 @@ const localBusinessSchema = {
   slogan: "Diferența Care Se Simte",
   url: baseUrl,
   telephone: "+40771569093",
+  email: "Office.roxanaicaaesthetic@gmail.com",
   image: `${baseUrl}/images/roxana.jpg`,
   priceRange: "$$",
   address: {
@@ -96,7 +97,7 @@ const localBusinessSchema = {
     name: "Brașov",
   },
   sameAs: [
-    "https://www.instagram.com/roxana_ica_brasov",
+    "https://www.instagram.com/roxana_ica_aesthetic/",
     "https://www.facebook.com/share/1FdWAuiw7o/",
     "https://www.tiktok.com/@rox22ro",
   ],

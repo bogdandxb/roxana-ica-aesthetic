@@ -141,7 +141,7 @@ export async function POST(req: NextRequest) {
     const showContact = text.includes(CONTACT_MARKER) || booking !== null;
     // [[INSTAGRAM]] → buton Instagram (doar pentru poze/video before–after). Asistentul recomandă Instagram
     // numai în acest caz, așa că afișăm butonul și când menționează Instagram dar uită marcajul.
-    const showInstagram = text.includes(INSTAGRAM_MARKER) || /instagram|@roxana_ica_brasov/i.test(text);
+    const showInstagram = text.includes(INSTAGRAM_MARKER) || /instagram|@roxana_ica_(aesthetic|brasov)/i.test(text);
     const reply = text
       .replace(/\[\[PROGRAMARE[^\]]*\]\]/g, '')
       .split(CONTACT_MARKER)

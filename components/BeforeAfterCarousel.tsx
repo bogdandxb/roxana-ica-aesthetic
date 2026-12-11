@@ -1,6 +1,8 @@
 'use client';
 
-const pairsMap: Record<string, { before: string; after: string }[]> = {
+// label (opțional): ce tratament, câte ședințe, după cât timp — ex. „Acne Control Protocol · 4 ședințe · 3 luni”.
+// Se afișează sub perechea de poze când e completat.
+const pairsMap: Record<string, { before: string; after: string; label?: string }[]> = {
   'protocoale-faciale': [
     { before: '/images/before-after/1.jpg', after: '/images/before-after/2.jpg' },
     { before: '/images/before-after/3.jpg', after: '/images/before-after/4.jpg' },
@@ -19,9 +21,9 @@ const pairsMap: Record<string, { before: string; after: string }[]> = {
   ],
 };
 
-function BeforeAfterCard({ before, after }: { before: string; after: string }) {
+function BeforeAfterCard({ before, after, label }: { before: string; after: string; label?: string }) {
   return (
-    <div className="flex-shrink-0 w-72 md:w-80 overflow-hidden" style={{ boxShadow: '0 4px 20px rgba(74,64,58,0.12)' }}>
+    <div className="flex-shrink-0 w-72 md:w-80 overflow-hidden bg-white" style={{ boxShadow: '0 4px 20px rgba(74,64,58,0.12)' }}>
       <div className="flex">
         <div className="relative flex-1">
           <img src={before} alt="Before" className="w-full h-56 md:h-64 object-cover object-center" />
@@ -37,6 +39,11 @@ function BeforeAfterCard({ before, after }: { before: string; after: string }) {
           </div>
         </div>
       </div>
+      {label && (
+        <p className="px-3 py-2 text-[#4A403A] text-[11px] leading-snug text-center" style={{ fontFamily: 'var(--font-montserrat)' }}>
+          {label}
+        </p>
+      )}
     </div>
   );
 }
@@ -85,10 +92,14 @@ export default function BeforeAfterCarousel({ slug }: { slug: string }) {
       <div className="overflow-hidden">
         <div className="marquee-ba">
           {doubled.map((pair, i) => (
-            <BeforeAfterCard key={i} before={pair.before} after={pair.after} />
+            <BeforeAfterCard key={i} before={pair.before} after={pair.after} label={pair.label} />
           ))}
         </div>
       </div>
+
+      <p className="text-center text-[#7A6F66] text-xs italic mt-8 px-6" style={{ fontFamily: 'var(--font-montserrat)' }}>
+        Rezultatele sunt individuale și pot varia de la o persoană la alta.
+      </p>
     </section>
   );
 }
