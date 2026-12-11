@@ -80,7 +80,7 @@ export default function RecuperareTerapiePage() {
                 Terapie Tecar
               </h2>
               <p className="text-[#D8B7A6] text-sm max-w-sm" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 300 }}>
-                Energie termică de 448 kHz pentru vindecare din interior
+                Energie termică de 448 kHz pentru recuperare în profunzime
               </p>
             </div>
           </div>

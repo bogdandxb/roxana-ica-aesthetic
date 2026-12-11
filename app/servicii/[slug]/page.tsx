@@ -20,7 +20,7 @@ const faqData: Record<string, { question: string; answer: string }[]> = {
     },
     {
       question: 'Este epilarea definitivă potrivită pentru toate tipurile de piele?',
-      answer: 'Tehnologia Diodă Laser cu 4 lungimi de undă este adaptată oricărui tip de piele și fir de păr. La consultație evaluăm tenul și tipul de pilozitate pentru a stabili parametrii potriviți fiecărei ședințe.',
+      answer: 'Tehnologia Diodă Laser cu 4 lungimi de undă permite adaptarea parametrilor la tipuri diferite de piele și fir de păr. La consultație evaluăm tenul și tipul de pilozitate pentru a stabili parametrii potriviți fiecărei ședințe.',
     },
     {
       question: 'Cât durează o ședință de epilare definitivă?',
@@ -97,10 +97,10 @@ function FAQSection({ slug }: { slug: string }) {
 
 const metaDescriptions: Record<string, string> = {
   'protocoale-faciale': 'Protocoale faciale personalizate în Brașov — hidratare profundă, tratament acnee, microneedling, peeling și rejuvenare. Roxana Ica Aesthetic, Str. Dihamului 16A.',
-  'epilare-definitiva': 'Epilare definitivă cu Diodă Laser 4 lungimi de undă în Brașov. Rezultate vizibile de la prima ședință, adaptat oricărui tip de piele. Roxana Ica Aesthetic.',
+  'epilare-definitiva': 'Epilare definitivă cu Diodă Laser 4 lungimi de undă în Brașov. Reducere progresivă a pilozității, cu parametri adaptați tipului de piele. Roxana Ica Aesthetic.',
   'remodelare-corporala': 'Remodelare corporală cu LipoShape Pro în Brașov — cavitație, vacuum și radiofrecvență pentru reducerea celulitei și a grăsimii localizate. Roxana Ica Aesthetic.',
   'electrostimulare': 'Electrostimulare musculară în Brașov — tonifiere și definire profundă, recuperare post-partum, reducerea flacidității. Roxana Ica Aesthetic, Dihamului 16A.',
-  'plasma-fusion': 'Plasma Fusion în Brașov — lifting pleoape, eliminarea vergeturilor, tratarea cicatricilor și petelor pigmentare fără bisturiu. Roxana Ica Aesthetic.',
+  'plasma-fusion': 'Plasma Fusion în Brașov — lifting pleoape, ameliorarea aspectului vergeturilor, cicatricilor și petelor pigmentare, fără bisturiu. Roxana Ica Aesthetic.',
   'ipl': 'Tratamente IPL în Brașov — uniformizarea pielii, reducerea petelor pigmentare, roșeții și acneei. Rejuvenare cu lumină pulsată. Roxana Ica Aesthetic.',
   'laser-yag': 'Laser Nd:YAG în Brașov — Carbon Laser Hollywood Peel, tratament acnee, estompare pete, ștergere tatuaje. Roxana Ica Aesthetic, Str. Dihamului 16A.',
   'recuperare-terapie': 'Terapie Tecar 448 kHz și Masaj G5 în Brașov — recuperare musculară profundă, reducerea durerilor cronice și remodelare corporală. Roxana Ica Aesthetic.',
@@ -201,9 +201,20 @@ function PriceRow({ item, anchor }: { item: PriceItem; anchor: boolean }) {
         </span>
       </div>
       {item.description && (
-        <p className="text-[#7A6F66] text-sm leading-relaxed pl-5" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
-          {item.description}
-        </p>
+        // Descrierea se deschide la apăsare, ca lista să fie scurtă pe telefon. Textul rămâne în pagină (și pentru Google).
+        <details className="group pl-5">
+          <summary
+            className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none inline-flex items-center gap-1.5 text-[#B8952A] hover:text-[#4A403A] text-xs tracking-widest uppercase transition-colors py-1"
+            style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}
+          >
+            <span className="group-open:hidden">Vezi descrierea</span>
+            <span className="hidden group-open:inline">Ascunde descrierea</span>
+            <span className="transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+          </summary>
+          <p className="text-[#7A6F66] text-sm leading-relaxed mt-2" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
+            {item.description}
+          </p>
+        </details>
       )}
       {item.note && (
         <p className="text-[#7A6F66] text-xs leading-relaxed pl-5 italic" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>

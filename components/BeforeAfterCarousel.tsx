@@ -10,6 +10,8 @@ interface Pair {
   title: string;
   description: string;
   note?: string;
+  // Recenzia clientei din poze — doar cu acordul ei
+  quote?: { text: string; author: string };
 }
 
 const SLOW_AGING_DESC =
@@ -31,6 +33,11 @@ const pairsMap: Record<string, Pair[]> = {
       before: '/images/before-after/3.jpg', after: '/images/before-after/4.jpg',
       title: 'Pigment Correction – protocol personalizat pentru melasmă',
       description: 'Program personalizat de îngrijire destinat estompării hiperpigmentărilor și uniformizării tonului cutanat, adaptat particularităților pielii și evoluției acesteia.',
+      // Recenzia Tamarei — publicată cu acordul ei (confirmat 11 dec 2026)
+      quote: {
+        text: 'Mi-a curățat fața de pete pigmentare vechi de peste 20 ani. Acum tenul meu radiază, nu mai am complexe și am trecut de la fond de ten cu acoperire mare la bb cream și nimic altceva.',
+        author: 'Tamara Trifan',
+      },
     },
     { before: '/images/before-after/7.jpg', after: '/images/before-after/8.jpg', title: 'Slow Aging – diminuarea aspectului liniilor fine', description: SLOW_AGING_DESC },
     { before: '/images/before-after/1.jpg', after: '/images/before-after/2.jpg', title: 'Hidratare, luminozitate și rafinarea texturii', description: SLOW_AGING_DESC },
@@ -75,6 +82,16 @@ function BeforeAfterCard({ pair }: { pair: Pair }) {
         <p className="text-[#7A6F66] text-xs leading-relaxed" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
           {pair.description}
         </p>
+        {pair.quote && (
+          <blockquote className="mt-2 border-l-2 border-[#C6A769] pl-3">
+            <p className="text-[#4A403A] text-[15px] leading-snug italic" style={{ fontFamily: 'var(--font-cormorant)' }}>
+              „{pair.quote.text}”
+            </p>
+            <footer className="text-[#B8952A] text-[10px] tracking-widest uppercase mt-1.5" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
+              — {pair.quote.author}, clientă
+            </footer>
+          </blockquote>
+        )}
       </div>
     </div>
   );
