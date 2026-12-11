@@ -1,4 +1,5 @@
-import { services, pricesData } from '@/lib/services';
+import { services, pricesData, treatmentAnchor, type PriceItem } from '@/lib/services';
+import SkinNeeds from '@/components/SkinNeeds';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import BeforeAfterCarousel from '@/components/BeforeAfterCarousel';
@@ -163,6 +164,80 @@ function RelatedServices({ slug }: { slug: string }) {
         })}
       </div>
     </div>
+  );
+}
+
+// Paginile pe care fiecare tratament are ancoră proprie (linkurile din „De ce are nevoie pielea ta?” duc la ele).
+const ANCHOR_PAGES = new Set(['protocoale-faciale', 'ipl', 'laser-yag']);
+
+// Un rând din lista de prețuri: denumire + explicație în română + durată, preț, descriere, mențiune.
+function PriceRow({ item, anchor }: { item: PriceItem; anchor: boolean }) {
+  return (
+    <div
+      id={anchor ? treatmentAnchor(item.name) : undefined}
+      className="flex flex-col py-5 border-b border-[#D8B7A6] last:border-0 gap-2 scroll-mt-28"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex items-start gap-3 min-w-0">
+          <span className="text-[#C6A769] text-xs mt-1.5">◇</span>
+          <div className="flex flex-col min-w-0">
+            <span className="text-[#4A403A] text-base" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
+              {item.name}
+              {item.duration && (
+                <span className="text-[#7A6F66] text-sm whitespace-nowrap" style={{ fontWeight: 400 }}>
+                  {' '}· {item.duration}
+                </span>
+              )}
+            </span>
+            {item.subtitle && (
+              <span className="text-[#B8952A] text-xs mt-0.5 italic" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
+                {item.subtitle}
+              </span>
+            )}
+          </div>
+        </div>
+        <span className="text-[#C6A769] flex-shrink-0 text-right" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '22px', fontWeight: 600 }}>
+          {item.price}
+        </span>
+      </div>
+      {item.description && (
+        <p className="text-[#7A6F66] text-sm leading-relaxed pl-5" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
+          {item.description}
+        </p>
+      )}
+      {item.note && (
+        <p className="text-[#7A6F66] text-xs leading-relaxed pl-5 italic" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
+          {item.note}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// Card care duce la ghidul comparativ IPL vs Laser Nd:YAG (pe paginile IPL și Laser Nd:YAG).
+function IplLaserGuideCard() {
+  return (
+    <section className="py-14 px-6 bg-[#F8F6F2]">
+      <Link
+        href="/ipl-sau-laser-nd-yag"
+        className="group max-w-3xl mx-auto border border-[#C6A769] bg-white p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-4 md:gap-8 hover:shadow-[0_4px_20px_rgba(74,64,58,0.08)] transition-shadow"
+      >
+        <div className="flex flex-col gap-2 flex-1">
+          <span className="text-[#C6A769] tracking-[0.2em] text-[10px] uppercase" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600 }}>
+            Ghid comparativ
+          </span>
+          <span className="text-2xl md:text-3xl text-[#4A403A]" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 400 }}>
+            IPL sau Laser Nd:YAG – care este potrivit pentru pielea ta?
+          </span>
+          <span className="text-[#7A6F66] text-sm" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
+            Diferențele dintre cele două tehnologii, explicate simplu.
+          </span>
+        </div>
+        <span className="text-[#B8952A] text-xs tracking-widest uppercase whitespace-nowrap group-hover:translate-x-1 transition-transform" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
+          Citește ghidul →
+        </span>
+      </Link>
+    </section>
   );
 }
 
@@ -428,7 +503,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </p>
               </div>
               <p className="text-[#C6A769] text-xs tracking-widest uppercase mt-2" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
-                Roxana Ica Aesthetic — diferența care se simte
+                Roxana Ica Aesthetic — Diferența se simte
               </p>
             </div>
           )}
@@ -470,7 +545,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 înveți să o <strong style={{ fontWeight: 600 }}>înțelegi</strong>, să o <strong style={{ fontWeight: 600 }}>aplici</strong> și să o <strong style={{ fontWeight: 600 }}>transformi în rezultate</strong>.
               </p>
               <p className="text-[#C6A769] text-sm tracking-widest uppercase" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
-                Roxana Ica Aesthetic – Diferența care se simte.
+                Roxana Ica Aesthetic – Diferența se simte.
               </p>
 
               {/* Audit Profesional 360° */}
@@ -566,6 +641,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* Before & After */}
       {(slug === 'protocoale-faciale' || slug === 'remodelare-corporala') && <BeforeAfterCarousel slug={slug} />}
 
+      {/* Ghid IPL vs Laser Nd:YAG — accesibil din ambele pagini */}
+      {(slug === 'ipl' || slug === 'laser-yag') && <IplLaserGuideCard />}
+
+      {/* Navigare după nevoile pielii, înaintea listei complete de tratamente */}
+      {slug === 'protocoale-faciale' && <SkinNeeds currentPage={slug} />}
+
       {/* Prețuri */}
       {prices && (
         <section id="preturi" className="py-20 px-6 bg-[#E8E1D8] scroll-mt-24">
@@ -575,6 +656,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 Lista de Prețuri
               </h2>
               <div className="gold-line" />
+              {prices.durationNote && (
+                <p className="text-[#7A6F66] text-xs italic max-w-xl" style={{ fontFamily: 'var(--font-montserrat)' }}>
+                  {prices.durationNote}
+                </p>
+              )}
             </div>
 
             {/* Ședință unică */}
@@ -594,32 +680,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 )}
                 <div className="flex flex-col">
                   {prices.single.map((item, i) => (
-                    <div
-                      key={i}
-                      className="flex flex-col py-5 border-b border-[#D8B7A6] last:border-0 gap-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <span className="text-[#C6A769] text-xs">◇</span>
-                          <span className="text-[#4A403A] text-base" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
-                            {item.name}
-                          </span>
-                          {item.duration && (
-                            <span className="text-[#7A6F66] text-sm" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
-                              · {item.duration}
-                            </span>
-                          )}
-                        </div>
-                        <span className="text-[#C6A769] flex-shrink-0 ml-4" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '22px', fontWeight: 600 }}>
-                          {item.price}
-                        </span>
-                      </div>
-                      {item.description && (
-                        <p className="text-[#7A6F66] text-sm leading-relaxed pl-5" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
-                          {item.description}
-                        </p>
-                      )}
-                    </div>
+                    <PriceRow key={i} item={item} anchor={ANCHOR_PAGES.has(slug)} />
                   ))}
                 </div>
               </div>
@@ -640,11 +701,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   const hasDescriptions = Boolean(pkg.description) || pkg.items.some(item => item.description);
                   if (hasDescriptions) {
                     return (
-                      <div key={i}>
+                      <div
+                        key={i}
+                        id={ANCHOR_PAGES.has(slug) ? treatmentAnchor(pkg.name) : undefined}
+                        className="scroll-mt-28"
+                      >
                         <h3 className="text-2xl text-[#4A403A] mb-2 text-center" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300 }}>
                           {pkg.name}
                         </h3>
                         <div className="gold-line mb-6" />
+                        {pkg.duration && (
+                          <p className="text-[#7A6F66] text-sm text-center -mt-3 mb-4" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
+                            Durată: {pkg.duration}
+                          </p>
+                        )}
                         {pkg.description && (
                           <p className="text-[#7A6F66] text-sm leading-relaxed text-center max-w-2xl mx-auto mb-8" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
                             {pkg.description}
@@ -652,29 +722,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                         )}
                         <div className="flex flex-col">
                           {pkg.items.map((item, j) => (
-                            <div key={j} className="flex flex-col py-5 border-b border-[#D8B7A6] last:border-0 gap-2">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-3">
-                                  <span className="text-[#C6A769] text-xs">◇</span>
-                                  <span className="text-[#4A403A] text-base" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
-                                    {item.name}
-                                  </span>
-                                  {item.duration && (
-                                    <span className="text-[#7A6F66] text-sm" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
-                                      · {item.duration}
-                                    </span>
-                                  )}
-                                </div>
-                                <span className="text-[#C6A769] flex-shrink-0 ml-4" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '22px', fontWeight: 600 }}>
-                                  {item.price}
-                                </span>
-                              </div>
-                              {item.description && (
-                                <p className="text-[#7A6F66] text-sm leading-relaxed pl-5" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
-                                  {item.description}
-                                </p>
-                              )}
-                            </div>
+                            <PriceRow key={j} item={item} anchor={ANCHOR_PAGES.has(slug) && Boolean(item.description)} />
                           ))}
                         </div>
                       </div>

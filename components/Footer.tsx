@@ -32,7 +32,7 @@ export default function Footer() {
           </div>
           <div className="gold-line" />
           <p className="text-[#E8E1D8] text-sm" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '17px' }}>
-            „Diferența Care Se Simte."
+            „Diferența se simte."
           </p>
           <p className="text-[#D8B7A6] text-sm leading-relaxed" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
             Tratamente avansate, construite pe expertiză și protocoale personalizate.

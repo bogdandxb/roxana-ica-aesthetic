@@ -45,7 +45,7 @@ export default function Hero() {
           <div className="gold-line" />
 
           <p className="text-[#2a2a2a] md:text-[#4A403A] text-xl md:text-2xl leading-relaxed max-w-md font-medium md:font-normal" style={{ fontFamily: 'var(--font-cormorant)', fontStyle: 'italic' }}>
-            „Diferența Care Se Simte"
+            „Diferența se simte"
           </p>
 
           <p className="text-[#2a2a2a] md:text-[#7A6F66] leading-relaxed max-w-md text-base" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>

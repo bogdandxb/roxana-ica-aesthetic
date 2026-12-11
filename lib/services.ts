@@ -47,14 +47,46 @@ export function groupedServices() {
 
 export interface PriceItem {
   name: string;
+  // Explicație scurtă în română sub denumirea comercială (ex. „Peeling bifazic revitalizant”)
+  subtitle?: string;
   price: string;
   duration?: string;
   description?: string;
+  // Mențiune discretă sub descriere (ex. de ce variază prețul, eligibilitate)
+  note?: string;
+}
+
+// Caută un tratament (sau un grup de tratamente) după denumire, ca să afișăm prețul lui în altă secțiune.
+// Pentru un grup (ex. „Biorevitalizare Personalizată”) prețul e intervalul dintre cel mai mic și cel mai mare preț.
+export function findTreatment(page: string, name: string): { price?: string; subtitle?: string } | null {
+  const data = pricesData[page];
+  if (!data) return null;
+  const all = [...(data.single ?? []), ...(data.packages ?? []).flatMap(p => p.items)];
+  const item = all.find(i => i.name === name);
+  if (item) return { price: item.price, subtitle: item.subtitle };
+  const pkg = data.packages?.find(p => p.name === name);
+  if (pkg) {
+    const nums = pkg.items.map(i => Number(i.price.replace(/\./g, '').match(/\d+/)?.[0])).filter(n => !Number.isNaN(n));
+    if (nums.length === 0) return {};
+    const min = Math.min(...nums), max = Math.max(...nums);
+    return { price: min === max ? `${min} lei` : `${min}–${max} lei` };
+  }
+  return null;
+}
+
+// Ancora unui tratament în pagină (ex. „IPL Acne Therapy” → „ipl-acne-therapy”), folosită de linkurile din categorii.
+export function treatmentAnchor(name: string) {
+  return name
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 }
 
 export interface PricePackage {
   name: string;
   description?: string;
+  duration?: string;
   discount?: string;
   items: PriceItem[];
 }
@@ -174,33 +206,35 @@ export const services: Service[] = [
   },
 ];
 
-export const pricesData: Record<string, { singleTitle?: string; single?: PriceItem[]; packages?: PricePackage[] }> = {
+export const pricesData: Record<string, { singleTitle?: string; durationNote?: string; single?: PriceItem[]; packages?: PricePackage[] }> = {
   'protocoale-faciale': {
     singleTitle: 'Tratamente pentru față',
+    durationNote: 'Durata tratamentului poate varia în funcție de protocolul personalizat și de nevoile pielii.',
     single: [
-      { name: 'Skin Reset Hydration', price: '420 lei', duration: '50–70 min', description: 'O hidratare profundă care resetează echilibrul natural al pielii. Tratamentul restabilește nivelul optim de umiditate, lăsând tenul luminos, catifelat și revitalizat de la prima ședință.' },
-      { name: 'Acne Control Protocol', price: '390–480 lei', duration: '50–70 min', description: 'Protocol profesional dedicat tenului acneic, cu acțiune directă asupra cauzelor apariției imperfecțiunilor. Reduce inflamația, purifică porii și reglează secreția de sebum pentru un ten curat și echilibrat.' },
-      { name: 'Skin Tone Balance', price: '420 lei', duration: '50–70 min', description: 'Tratament specializat pentru uniformizarea tonului pielii. Estompează petele pigmentare, hiperpigmentația și discromatozele, redând feței un aspect uniform și natural strălucitor.' },
-      { name: 'Bio Renewal Peels', price: '480 lei', duration: '50–70 min', description: 'Exfoliere chimică bio-activă care stimulează reînnoirea celulară în profunzime. Textura pielii se rafinează vizibil, porii se micșorează, iar fața recapătă prospețimea și fermitatea tinereții.' },
-      { name: 'Carboxy Revital Therapy', price: '480 lei', duration: '50–70 min', description: 'Tratament neinvaziv cu CO₂, dedicat tenului tern, obosit sau deshidratat. Pielea capătă un aspect revitalizat, luminos și elastic, într-o procedură confortabilă, fără ace.' },
-      { name: 'Facial Glow Ritual', price: '350 lei', duration: '50 min', description: 'Un ritual de înfrumusețare complet care iluminează și revitalizează tenul obosit. Pielea devine instantaneu luminoasă, catifelată și plină de viață — efectul perfect înainte de un eveniment special.' },
-      { name: 'Advanced Microneedling', price: '660 lei', duration: '50–70 min', description: 'Tehnica micro-needling de ultimă generație stimulează producția naturală de colagen și elastină. Reduce ridurile, cicatricile acneice și laxitatea cutanată, oferind un ten ferm, neted și vizibil întinerit.' },
+      { name: 'Skin Reset Hydration', subtitle: 'Hidratare și echilibrare cutanată', price: '420 lei', duration: '50–70 min', description: 'O hidratare profundă care resetează echilibrul natural al pielii. Tratamentul restabilește nivelul optim de umiditate, lăsând tenul luminos, catifelat și revitalizat de la prima ședință.' },
+      { name: 'Acne Control Protocol', subtitle: 'Tratament personalizat pentru ten acneic', price: '390–480 lei', duration: '50–70 min', description: 'Protocol profesional dedicat tenului acneic, cu acțiune directă asupra cauzelor apariției imperfecțiunilor. Reduce inflamația, purifică porii și reglează secreția de sebum pentru un ten curat și echilibrat.', note: 'Prețul variază în funcție de severitatea manifestărilor acneice, complexitatea protocolului, intensitatea tratamentului și produsele profesionale necesare. Prețul final se stabilește în urma evaluării pielii, înainte de începerea tratamentului.' },
+      { name: 'Skin Tone Balance', subtitle: 'Uniformizarea tonului cutanat', price: '420 lei', duration: '50–70 min', description: 'Tratament specializat pentru uniformizarea tonului pielii. Estompează petele pigmentare, hiperpigmentația și discromatozele, redând feței un aspect uniform și natural strălucitor.' },
+      { name: 'Peeling Regenerativ Personalizat', price: '480 lei', duration: '50–70 min', description: 'Tratament cu peelinguri profesionale, selectate în funcție de particularitățile și nevoile pielii, pentru regenerare cutanată, uniformizarea texturii, ameliorarea petelor pigmentare și îmbunătățirea luminozității.' },
+      { name: 'Carboxy Revital Therapy', subtitle: 'Revitalizare cutanată', price: '480 lei', duration: '50–70 min', description: 'Tratament neinvaziv cu CO₂, dedicat tenului tern, obosit sau deshidratat. Pielea capătă un aspect revitalizat, luminos și elastic, într-o procedură confortabilă, fără ace.' },
+      { name: 'Facial Glow Ritual', subtitle: 'Hidratare și luminozitate', price: '350 lei', duration: '50–70 min', description: 'Un ritual de înfrumusețare complet care iluminează și revitalizează tenul obosit. Pielea devine instantaneu luminoasă, catifelată și plină de viață — efectul perfect înainte de un eveniment special.' },
+      { name: 'Advanced Microneedling', subtitle: 'Stimularea regenerării cutanate', price: '660 lei', duration: '50–70 min', description: 'Tehnica micro-needling de ultimă generație stimulează producția naturală de colagen și elastină. Reduce ridurile, cicatricile acneice și laxitatea cutanată, oferind un ten ferm, neted și vizibil întinerit.' },
       { name: 'Microneedling Față + Gât', price: '750 lei', duration: '50–70 min', description: 'Microneedling profesional cu substanțe active selectate în funcție de necesitățile tenului. Pentru revitalizare, îmbunătățirea texturii, fermității și calității generale a pielii.' },
-      { name: 'BioRePeel Face Therapy', price: '480 lei', duration: '50–70 min', description: 'Terapie cu peeling biochimic de nouă generație, cu acțiune dublă: exfoliantă și biostimulatoare. Îmbunătățește textura, luminozitatea și tonusul pielii, fără timp de recuperare — potrivită pentru orice tip de ten.' },
-      { name: 'Dermaplaning Premium', price: '660 lei', duration: '90 min', description: 'Ritual complet pentru o piele fină, luminoasă și vizibil mai uniformă. Combină curățarea și pregătirea pielii, HydraFacial, dermaplaning pentru îndepărtarea delicată a celulelor cornoase și a pufului facial, urmat de BioRePeel pentru revitalizare și îmbunătățirea texturii. Rezultat: piele incredibil de netedă, luminoasă, cu textură rafinată și efect de „glass skin".' },
-      { name: 'Spongilla Fusion', price: '460 lei', duration: '50–70 min', description: 'Bio-microneedling cu spicule, recomandat în special pielii mai rezistente, cu exces de sebum, pori dilatați, textură neuniformă și semne post-acneice. O stimulare mai intensă pentru o piele mai fină, mai uniformă și cu aspect vizibil revitalizat.' },
-      { name: 'Spongilla Fusion Duo', price: '460 lei', duration: '50–70 min', description: 'Bio-microneedling cu spicule liofilizate, activate în momentul tratamentului într-o formulă cu ingrediente calmante și reparatoare. Ideal pentru regenerarea și îmbunătățirea texturii unei pieli mai sensibile sau reactive, care necesită o abordare mai atentă.' },
+      { name: 'BioRePeel Face Therapy', subtitle: 'Peeling bifazic revitalizant', price: '480 lei', duration: '50–70 min', description: 'Tratament profesional cu peelingul bifazic BioRePeelCl3, care combină exfolierea cu revitalizarea pielii, pentru îmbunătățirea texturii, luminozității și aspectului general al tenului.' },
+      { name: 'Dermaplaning Premium', subtitle: 'Exfoliere și rafinarea texturii', price: '660 lei', duration: '50–70 min', description: 'Ritual complet pentru o piele fină, luminoasă și vizibil mai uniformă. Combină curățarea și pregătirea pielii, HydraFacial, dermaplaning pentru îndepărtarea delicată a celulelor cornoase și a pufului facial, urmat de BioRePeel pentru revitalizare și îmbunătățirea texturii. Rezultat: piele incredibil de netedă, luminoasă, cu textură rafinată și efect de „glass skin".' },
+      { name: 'Spongilla Fusion', subtitle: 'Bio-microneedling regenerativ', price: '460 lei', duration: '50–70 min', description: 'Tratament cu spicule naturale, recomandat pentru ten normal, ten cu tendință acneică, pori dilatați, textură neuniformă și hiperpigmentări postinflamatorii, în funcție de starea pielii.' },
+      { name: 'Spongilla Fusion Duo', subtitle: 'Bio-microneedling pentru piele sensibilă', price: '460 lei', duration: '50–70 min', description: 'Tratament cu spicule naturale, într-o formulă mai delicată, adaptată pielii cu sensibilitate crescută, pentru regenerare, revitalizare și îmbunătățirea texturii cutanate.', note: 'Eligibilitatea se stabilește în urma evaluării pielii.' },
     ],
     packages: [
       {
         name: 'Tratamente Faciale Bioline Jatò',
         items: [
-          { name: 'VITA+ | Nutriție Intensă & Revitalizare', price: '560 lei', description: 'Tratament profesional pentru pielea uscată, ternă sau devitalizată, pentru nutriție, confort, elasticitate și luminozitate.' },
-          { name: 'ENERGY | Revitalizare & Luminozitate', price: '560 lei', description: 'Tratament profesional pentru pielea obosită și lipsită de vitalitate, cu acțiune revitalizantă și antioxidantă, pentru un aspect mai proaspăt și luminos.' },
+          { name: 'VITA+ | Nutriție Intensă & Revitalizare', subtitle: 'Tratament vitaminizant', price: '560 lei', duration: '50–70 min', description: 'Tratament profesional pentru pielea uscată, ternă sau devitalizată, pentru nutriție, confort, elasticitate și luminozitate.' },
+          { name: 'ENERGY | Revitalizare & Luminozitate', subtitle: 'Tratament revitalizant și energizant', price: '560 lei', duration: '50–70 min', description: 'Tratament profesional pentru pielea obosită și lipsită de vitalitate, cu acțiune revitalizantă și antioxidantă, pentru un aspect mai proaspăt și luminos.' },
         ],
       },
       {
         name: 'Biorevitalizare Personalizată',
+        duration: '50–70 min',
         description: 'Cocktail biorevitalizant ales în funcție de nevoile pielii. Fiole profesionale cu ingrediente active selectate pentru hidratare, revitalizare, elasticitate, luminozitate și îmbunătățirea calității pielii.',
         items: [
           { name: 'Ochi', price: '390 lei' },
@@ -210,6 +244,7 @@ export const pricesData: Record<string, { singleTitle?: string; single?: PriceIt
       },
       {
         name: 'Biorevitalizare | Exozomi + Polinucleotide',
+        duration: '50–70 min',
         description: 'Protocol cu exozomi și polinucleotide, orientat spre regenerare, hidratare, elasticitate și îmbunătățirea texturii și calității pielii.',
         items: [
           { name: 'Ochi', price: '460 lei' },
@@ -221,10 +256,10 @@ export const pricesData: Record<string, { singleTitle?: string; single?: PriceIt
         name: 'Tratamente pentru mâini, corp și scalp',
         items: [
           { name: 'Biorevitalizare Mâini', price: '650 lei', duration: '50–70 min', description: 'Peeling profesional + MicronJet cu substanțe active personalizate în funcție de necesitățile pielii. Pentru revitalizare, hidratare, luminozitate și îmbunătățirea texturii și calității pielii mâinilor.' },
-          { name: 'Luxury Hands Ritual', price: '450 lei', duration: '50–70 min', description: 'Tratament intensiv dedicat pielii delicate a mâinilor, ce combină peelingul profesional cu hidratarea și revitalizarea cutanată. Îmbunătățește textura pielii, contribuie la uniformizarea pigmentării și redă mâinilor un aspect luminos, catifelat și îngrijit.' },
-          { name: 'Back Deep Clean Protocol', price: '600–840 lei', duration: '50–70 min', description: 'Curățare profundă specializată pentru zona spatelui, predispusă la pori dilatați, puncte negre și erupții. Protocolul purifică în profunzime, reglează sebumul și lasă pielea curată, netedă și oxigenată.' },
-          { name: 'Body Microneedling + BioRePeel', price: '800 lei', duration: '50–70 min', description: 'Combinație de elită între micro-needling și peeling bio-activ pentru corp. Stimulează regenerarea celulară, reduce vergeturile, cicatricile și textura neuniformă, oferind o piele vizibil mai fermă și mai netedă.' },
-          { name: 'Hair Density Protocol', price: '420 lei', duration: '50–70 min', description: 'Protocol avansat pentru stimularea creșterii firului de păr și combaterea căderii acestuia. Activează foliculii piloși, îmbunătățește microcirculația scalpului și redă densitate și vitalitate părului.' },
+          { name: 'Luxury Hands Ritual', subtitle: 'Tratament intensiv pentru pielea mâinilor', price: '450 lei', duration: '50–70 min', description: 'Tratament intensiv dedicat pielii delicate a mâinilor, ce combină peelingul profesional cu hidratarea și revitalizarea cutanată. Îmbunătățește textura pielii, contribuie la uniformizarea pigmentării și redă mâinilor un aspect luminos, catifelat și îngrijit.' },
+          { name: 'Back Deep Clean Protocol', subtitle: 'Curățare profundă a pielii spatelui', price: '600–840 lei', duration: '50–70 min', description: 'Curățare profundă specializată pentru zona spatelui, predispusă la pori dilatați, puncte negre și erupții. Protocolul purifică în profunzime, reglează sebumul și lasă pielea curată, netedă și oxigenată.', note: 'Prețul variază în funcție de suprafața tratată, gradul de încărcare a pielii, extinderea imperfecțiunilor acneice, complexitatea protocolului și produsele profesionale utilizate. Prețul final se stabilește în urma evaluării pielii, înainte de începerea tratamentului.' },
+          { name: 'Body Microneedling + BioRePeel', subtitle: 'Microneedling și peeling pentru piele corporală', price: '800 lei', duration: '50–70 min', description: 'Combinație de elită între micro-needling și peeling bio-activ pentru corp. Stimulează regenerarea celulară, reduce vergeturile, cicatricile și textura neuniformă, oferind o piele vizibil mai fermă și mai netedă.' },
+          { name: 'Hair Density Protocol', subtitle: 'Tratament pentru scalp și densitatea părului', price: '420 lei', duration: '50–70 min', description: 'Protocol avansat pentru stimularea creșterii firului de păr și combaterea căderii acestuia. Activează foliculii piloși, îmbunătățește microcirculația scalpului și redă densitate și vitalitate părului.' },
         ],
       },
     ],
@@ -337,21 +372,21 @@ export const pricesData: Record<string, { singleTitle?: string; single?: PriceIt
   },
   'ipl': {
     single: [
-      { name: 'IPL Skin Rejuvenation', price: '480 lei' },
-      { name: 'IPL Pigment Correction', price: '480–520 lei' },
-      { name: 'IPL Vascular Therapy', price: '480–550 lei' },
-      { name: 'IPL Rosacea Control', price: '480–550 lei' },
-      { name: 'IPL Acne Therapy', price: '420–480 lei' },
-      { name: 'IPL Skin Tone & Texture', price: '480 lei' },
+      { name: 'IPL Skin Rejuvenation', subtitle: 'Fotorejuvenare cu lumină pulsată', price: '480 lei' },
+      { name: 'IPL Pigment Correction', subtitle: 'Estomparea petelor solare superficiale', price: '480–520 lei' },
+      { name: 'IPL Vascular Therapy', subtitle: 'Diminuarea roșeții și a cuperozei', price: '480–550 lei' },
+      { name: 'IPL Rosacea Control', subtitle: 'Ameliorarea roșeții asociate rozaceei', price: '480–550 lei' },
+      { name: 'IPL Acne Therapy', subtitle: 'Tratament complementar pentru ten acneic', price: '420–480 lei' },
+      { name: 'IPL Skin Tone & Texture', subtitle: 'Uniformizarea tonului și a texturii', price: '480 lei' },
     ],
   },
   'laser-yag': {
     single: [
-      { name: 'Carbon Laser Detox (Hollywood Peel)', price: '420 lei' },
-      { name: 'Laser Acne Therapy', price: '420–480 lei' },
-      { name: 'Laser Skin Rejuvenation', price: '480 lei' },
-      { name: 'Pigment Removal Laser', price: '480–550 lei' },
-      { name: 'Tattoo Removal', price: 'de la 200 lei / zonă' },
+      { name: 'Carbon Laser Detox (Hollywood Peel)', subtitle: 'Tratament facial cu laser și carbon', price: '420 lei' },
+      { name: 'Laser Acne Therapy', subtitle: 'Tratament complementar pentru ten acneic', price: '420–480 lei' },
+      { name: 'Laser Skin Rejuvenation', subtitle: 'Rejuvenare și rafinarea texturii', price: '480 lei' },
+      { name: 'Pigment Removal Laser', subtitle: 'Corectarea anumitor tipuri de pigmentare', price: '480–550 lei' },
+      { name: 'Tattoo Removal', subtitle: 'Îndepărtarea progresivă a tatuajelor', price: 'de la 200 lei / zonă' },
     ],
   },
   'skin-analyzer': {

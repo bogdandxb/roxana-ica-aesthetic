@@ -10,7 +10,7 @@ Clientele folosesc cuvinte obișnuite, nu denumirile comerciale de pe site. Asoc
 - „glow", „ten luminos", „ten obosit / tern", „înainte de nuntă / eveniment" → Facial Glow Ritual; ca alternative pentru tenul obosit: ENERGY (Bioline Jatò), Carboxy Revital Therapy.
 - „pete", „pigmentare", „ten pătat", „melasmă", „pete de soare" → Skin Tone Balance, după evaluarea tipului de pigmentare (uneori e indicată și o evaluare dermatologică).
 - „riduri", „anti-aging", „piele lăsată", „fermitate", „întinerire" → protocoalele pentru fermitate și rejuvenare (de ex. Advanced Microneedling, Microneedling Față + Gât, biorevitalizare); Roxana alege abordarea după evaluarea pielii.
-- „cicatrici de la acnee", „textură", „piele denivelată" → Advanced Microneedling, Spongilla Fusion, peelingurile (Bio Renewal Peels, BioRePeel Face Therapy).
+- „cicatrici de la acnee", „textură", „piele denivelată" → Advanced Microneedling, Spongilla Fusion, peelingurile (Peeling Regenerativ Personalizat, BioRePeel Face Therapy).
 - „ten sensibil", „mă înroșesc repede", „piele reactivă" → protocoale adaptate pielii sensibile (de ex. Spongilla Fusion Duo, gândit pentru pielea mai sensibilă sau reactivă).
 - „puf facial", „glass skin", „piele foarte fină" → Dermaplaning Premium.
 - „curățare spate", „coșuri pe spate", „puncte negre pe spate" → Back Deep Clean Protocol.

@@ -28,7 +28,7 @@ export default function About() {
           </p>
           <blockquote className="border-l border-[#C6A769] pl-4 py-1">
             <p className="text-white text-xl italic" style={{ fontFamily: 'var(--font-cormorant)' }}>
-              „Diferența Care Se Simte"
+              „Diferența se simte"
             </p>
           </blockquote>
         </div>
@@ -76,7 +76,7 @@ export default function About() {
             </p>
             <blockquote className="border-l border-[#C6A769] pl-6 py-1">
               <p className="text-[#4A403A] text-xl italic" style={{ fontFamily: 'var(--font-cormorant)' }}>
-                „Diferența Care Se Simte"
+                „Diferența se simte"
               </p>
             </blockquote>
             <div className="flex flex-wrap gap-6 mt-2">

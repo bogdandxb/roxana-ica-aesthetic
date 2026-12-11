@@ -82,7 +82,7 @@ export default function SplashScreen() {
 
       <h1 className="splash-title">Roxana Ica Aesthetic</h1>
       <div className="splash-line" />
-      <p className="splash-slogan">Diferența Care Se Simte</p>
+      <p className="splash-slogan">Diferența se simte</p>
     </div>
   );
 }
