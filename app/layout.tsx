@@ -26,14 +26,14 @@ export const metadata: Metadata = {
     google: 'jhb6wNwAOlFEc27c0oOGoKLcS3Bar3VK2xPmDHU1l-8',
   },
   title: "Roxana Ica Aesthetic Brașov | Diferența se simte",
-  description: "Cabinet de estetică premium în Brașov, Str. Dihamului 16A. Epilare definitivă laser, protocoale faciale, remodelare corporală, Plasma Fusion, IPL, Laser Nd:YAG și Terapie Tecar. Programări pe WhatsApp: 0771 569 093.",
+  description: "Cabinet de estetică premium în Brașov, Str. Dihamului 16A. Epilare definitivă laser, tratamente faciale, remodelare corporală, Plasma Fusion, IPL, Laser Nd:YAG și Terapie Tecar. Programări pe WhatsApp: 0771 569 093.",
   keywords: ["estetică Brașov", "epilare definitivă Brașov", "remodelare corporală Brașov", "Plasma Fusion Brașov", "IPL Brașov", "Roxana Ica Aesthetic", "cabinet estetică Dihamului Brașov", "laser Brașov", "terapie tecar Brașov"],
   alternates: {
     canonical: baseUrl,
   },
   openGraph: {
     title: "Roxana Ica Aesthetic Brașov | Diferența se simte",
-    description: "Cabinet de estetică premium în Brașov. Epilare definitivă laser, protocoale faciale, remodelare corporală, Plasma Fusion, IPL și Laser.",
+    description: "Cabinet de estetică premium în Brașov. Epilare definitivă laser, tratamente faciale, remodelare corporală, Plasma Fusion, IPL și Laser.",
     url: baseUrl,
     siteName: "Roxana Ica Aesthetic",
     locale: "ro_RO",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Roxana Ica Aesthetic Brașov | Diferența se simte",
-    description: "Cabinet de estetică premium în Brașov. Epilare definitivă laser, protocoale faciale, remodelare corporală și mai mult.",
+    description: "Cabinet de estetică premium în Brașov. Epilare definitivă laser, tratamente faciale, remodelare corporală și mai mult.",
     images: ["/images/roxana.jpg"],
   },
   icons: {
@@ -71,7 +71,7 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "BeautySalon",
   name: "Roxana Ica Aesthetic",
-  description: "Cabinet de estetică premium în Brașov — epilare definitivă laser, protocoale faciale, remodelare corporală, Plasma Fusion, IPL, Laser Nd:YAG și Terapie Tecar.",
+  description: "Cabinet de estetică premium în Brașov — epilare definitivă laser, tratamente faciale, remodelare corporală, Plasma Fusion, IPL, Laser Nd:YAG și Terapie Tecar.",
   slogan: "Diferența se simte",
   url: baseUrl,
   telephone: "+40771569093",

@@ -16,13 +16,13 @@ export type VideoGroup = {
 
 export const videoGroups: VideoGroup[] = [
   {
-    name: 'Ten și protocoale faciale',
+    name: 'Ten și tratamente faciale',
     videos: [
       {
         id: 'KRONmlZBzAo',
         date: '2026-09-01',
         title: 'Tratamente faciale: cât de des trebuie făcute pentru rezultate?',
-        text: 'De ce contează ritmul ședințelor și cum construim un protocol cu rezultate care durează.',
+        text: 'De ce contează ritmul ședințelor și cum construim un plan de tratament cu rezultate care durează.',
       },
       {
         id: 'Rqs0VUgk0yc',

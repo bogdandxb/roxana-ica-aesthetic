@@ -28,7 +28,7 @@ export default function RecuperareTerapiePage() {
             </h1>
             <div className="gold-line" />
             <p className="text-[#7A6F66] max-w-md leading-relaxed text-sm" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 300 }}>
-              Două tehnologii de vârf, un singur scop — recuperare profundă, relaxare musculară și remodelare corporală. Alege protocolul potrivit nevoilor tale.
+              Două tehnologii de vârf, un singur scop — recuperare profundă, relaxare musculară și remodelare corporală. Alege tratamentul potrivit nevoilor tale.
             </p>
           </div>
           <div className="flex justify-center md:justify-end">
@@ -224,7 +224,7 @@ export default function RecuperareTerapiePage() {
             {[
               { name: 'Terapie Tecar – Ședință unică', price: '250 lei', duration: '45 min' },
               { name: 'Masaj G5 – Ședință unică', price: '150 lei', duration: '30 min' },
-              { name: 'Protocol combinat Tecar + G5', price: '350 lei', duration: '60 min' },
+              { name: 'Tratament combinat Tecar + G5', price: '350 lei', duration: '60 min' },
             ].map((item, i) => (
               <div key={i} className="flex items-center justify-between py-4 border-b border-[#7A6F66]/40 last:border-0">
                 <div className="flex items-center gap-3">
@@ -270,7 +270,7 @@ export default function RecuperareTerapiePage() {
           </h2>
           <div className="gold-line" />
           <p className="text-[#7A6F66] text-sm" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 300 }}>
-            Îți recomand protocolul potrivit în funcție de nevoile tale — recuperare, relaxare sau remodelare.
+            Îți recomand tratamentul potrivit în funcție de nevoile tale — recuperare, relaxare sau remodelare.
           </p>
           <a href="https://wa.me/40771569093" target="_blank" rel="noopener noreferrer" className="btn-gold" style={{ fontFamily: 'var(--font-montserrat)' }}>
             Programare WhatsApp

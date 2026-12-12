@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 
-// Fiecare pereche: titlu + descriere scurtă (obiectivul protocolului) + mențiune opțională (ex. nr. ședințe).
+// Fiecare pereche: titlu + descriere scurtă (obiectivul tratamentului) + mențiune opțională (ex. nr. ședințe).
 // Pozele sunt cele originale, fără retușuri. Nu se inventează nr. de ședințe, durate sau tehnologii.
 interface Pair {
   before: string;
@@ -15,23 +15,23 @@ interface Pair {
 }
 
 const SLOW_AGING_DESC =
-  'Protocol profesional personalizat, adaptat nevoilor pielii, cu obiectivul îmbunătățirii calității cutanate, hidratării, luminozității și aspectului semnelor de îmbătrânire.';
+  'Tratament profesional personalizat, adaptat nevoilor pielii, cu obiectivul îmbunătățirii calității cutanate, hidratării, luminozității și aspectului semnelor de îmbătrânire.';
 
 const BODY_TITLE = 'Body Contouring – remodelare corporală personalizată';
 const BODY_DESC =
-  'Protocoale corporale adaptate particularităților și zonei tratate, cu obiective precum îmbunătățirea conturului corporal, fermității pielii și diminuarea aspectului celulitei.';
+  'Tratamente corporale adaptate particularităților și zonei tratate, cu obiective precum îmbunătățirea conturului corporal, fermității pielii și diminuarea aspectului celulitei.';
 
 const pairsMap: Record<string, Pair[]> = {
-  'protocoale-faciale': [
+  'tratamente-faciale': [
     {
       before: '/images/before-after/5.jpg', after: '/images/before-after/6.jpg',
-      title: 'Acne Control – protocol personalizat',
+      title: 'Acne Control – tratament personalizat',
       note: 'Aproximativ 6 ședințe',
-      description: 'Rezultat obținut în urma unui program personalizat, care a integrat diferite protocoale profesionale, adaptate progresiv în funcție de evoluția pielii, cu obiectivul reducerii imperfecțiunilor inflamatorii și îmbunătățirii aspectului general al tenului.',
+      description: 'Rezultat obținut în urma unui program personalizat, care a integrat diferite tratamente profesionale, adaptate progresiv în funcție de evoluția pielii, cu obiectivul reducerii imperfecțiunilor inflamatorii și îmbunătățirii aspectului general al tenului.',
     },
     {
       before: '/images/before-after/3.jpg', after: '/images/before-after/4.jpg',
-      title: 'Pigment Correction – protocol personalizat pentru melasmă',
+      title: 'Pigment Correction – tratament personalizat pentru melasmă',
       description: 'Program personalizat de îngrijire destinat estompării hiperpigmentărilor și uniformizării tonului cutanat, adaptat particularităților pielii și evoluției acesteia.',
       // Recenzia Tamarei — publicată cu acordul ei (confirmat 11 dec 2026)
       quote: {
@@ -143,7 +143,7 @@ export default function BeforeAfterCarousel({ slug }: { slug: string }) {
       </div>
 
       <p className="text-center text-[#7A6F66] text-xs italic mt-8 px-6 max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: 'var(--font-montserrat)' }}>
-        Rezultate reale obținute în cabinetul Roxana Ica Aesthetic. Fiecare protocol este personalizat, iar rezultatele și ritmul de evoluție diferă în funcție de particularitățile individuale.
+        Rezultate reale obținute în cabinetul Roxana Ica Aesthetic. Fiecare tratament este personalizat, iar rezultatele și ritmul de evoluție diferă în funcție de particularitățile individuale.
       </p>
     </section>
   );

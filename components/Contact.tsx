@@ -121,7 +121,7 @@ export default function Contact() {
 
             <div className="flex flex-col gap-4">
               {[
-                { label: 'Protocoale Faciale', msg: 'Bună ziua! Aș dori să mă programez pentru Protocoale Faciale.' },
+                { label: 'Tratamente Faciale', msg: 'Bună ziua! Aș dori să mă programez pentru un tratament facial.' },
                 { label: 'Epilare Definitivă', msg: 'Bună ziua! Aș dori să mă programez pentru Epilare Definitivă.' },
                 { label: 'Remodelare Corporală', msg: 'Bună ziua! Aș dori să mă programez pentru Remodelare Corporală.' },
                 { label: 'Alt serviciu', msg: 'Bună ziua! Aș dori să mă programez. Vă rog să mă contactați.' },

@@ -162,7 +162,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             Vrei un consult personalizat?
           </h2>
           <p className="text-[#E8E1D8] text-sm mb-8 leading-relaxed" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 300 }}>
-            Fiecare piele este diferită. Programează o consultație și primești un protocol adaptat nevoilor tale reale.
+            Fiecare piele este diferită. Programează o consultație și primești un tratament adaptat nevoilor tale reale.
           </p>
           <a
             href="https://wa.me/40771569093"

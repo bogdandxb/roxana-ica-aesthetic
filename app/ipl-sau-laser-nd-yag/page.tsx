@@ -77,7 +77,7 @@ export default function IplVsLaserPage() {
           <div className="bg-[#E8E1D8] p-7 flex flex-col gap-4">
             <h2 className="text-2xl text-[#4A403A]" style={{ ...font.c, fontWeight: 400 }}>Când alegem IPL?</h2>
             <p className="text-[#7A6F66] text-sm leading-relaxed" style={{ ...font.m, fontWeight: 400 }}>
-              IPL este utilizat în protocoale destinate uniformizării aspectului pielii, diminuării roșeții persistente, estompării petelor solare superficiale și ameliorării semnelor de fotoîmbătrânire. Poate fi integrat și în protocoale complementare pentru tenul acneic.
+              IPL este utilizat în tratamente destinate uniformizării aspectului pielii, diminuării roșeții persistente, estompării petelor solare superficiale și ameliorării semnelor de fotoîmbătrânire. Poate fi integrat și în tratamente complementare pentru tenul acneic.
             </p>
             <Link href="/servicii/ipl#preturi" className="text-[#B8952A] text-xs tracking-widest uppercase mt-auto hover:text-[#4A403A] transition-colors" style={{ ...font.m, fontWeight: 500 }}>
               Tratamente IPL și prețuri →
@@ -86,7 +86,7 @@ export default function IplVsLaserPage() {
           <div className="bg-[#E8E1D8] p-7 flex flex-col gap-4">
             <h2 className="text-2xl text-[#4A403A]" style={{ ...font.c, fontWeight: 400 }}>Când alegem Laser Nd:YAG?</h2>
             <p className="text-[#7A6F66] text-sm leading-relaxed" style={{ ...font.m, fontWeight: 400 }}>
-              Laserul Nd:YAG permite o abordare țintită, fiind utilizat în protocoale de rejuvenare, rafinare a texturii cutanate, corectare a anumitor tipuri de pigmentare, Carbon Hollywood Peel și îndepărtarea progresivă a tatuajelor, în funcție de modul de emisie utilizat.
+              Laserul Nd:YAG permite o abordare țintită, fiind utilizat în tratamente de rejuvenare, rafinare a texturii cutanate, corectare a anumitor tipuri de pigmentare, Carbon Hollywood Peel și îndepărtarea progresivă a tatuajelor, în funcție de modul de emisie utilizat.
             </p>
             <Link href="/servicii/laser-yag#preturi" className="text-[#B8952A] text-xs tracking-widest uppercase mt-auto hover:text-[#4A403A] transition-colors" style={{ ...font.m, fontWeight: 500 }}>
               Tratamente Laser Nd:YAG și prețuri →
@@ -104,7 +104,7 @@ export default function IplVsLaserPage() {
           <h2 className="text-3xl text-[#4A403A]" style={{ ...font.c, fontWeight: 300 }}>Nu știi ce tehnologie să alegi?</h2>
           <div className="gold-line" />
           <p className="text-[#7A6F66] text-sm leading-relaxed" style={{ ...font.m, fontWeight: 400 }}>
-            Nu este necesar să alegi singură tehnologia. În urma evaluării pielii, stabilim protocolul potrivit nevoilor tale, ținând cont de sensibilitate, fototip și rezultatele urmărite.
+            Nu este necesar să alegi singură tehnologia. În urma evaluării pielii, stabilim tratamentul potrivit nevoilor tale, ținând cont de sensibilitate, fototip și rezultatele urmărite.
           </p>
           <a href={EVALUARE_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-gold text-center mt-2" style={font.m}>
             Începem cu o evaluare

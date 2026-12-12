@@ -8,7 +8,7 @@ export default function Footer() {
       {/* Banda CTA deasupra footer */}
       <div className="border-t border-[#C6A769]/30 border-b border-[#C6A769]/30 py-8 px-6 text-center">
         <p className="text-[#D8B7A6] text-base md:text-lg" style={{ fontFamily: 'var(--font-cormorant)', fontStyle: 'italic' }}>
-          „Programează-ți consultația și descoperă protocolul potrivit pentru tine."
+          „Programează-ți consultația și descoperă tratamentul potrivit pentru tine."
         </p>
         <a
           href="https://wa.me/40771569093"
@@ -35,7 +35,7 @@ export default function Footer() {
             „Diferența se simte."
           </p>
           <p className="text-[#D8B7A6] text-sm leading-relaxed" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
-            Tratamente avansate, construite pe expertiză și protocoale personalizate.
+            Tratamente avansate, construite pe expertiză și personalizate pentru fiecare piele.
           </p>
 
           {/* Social icons */}

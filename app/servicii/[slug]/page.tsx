@@ -16,7 +16,7 @@ const faqData: Record<string, { question: string; answer: string }[]> = {
   'epilare-definitiva': [
     {
       question: 'Câte ședințe de epilare definitivă sunt necesare?',
-      answer: 'Numărul de ședințe diferă de la o persoană la alta, în funcție de zona tratată, culoarea și grosimea firului de păr, precum și de ciclul natural de creștere a pilozității. La consultația inițială, stabilim împreună un protocol personalizat și o estimare realistă a numărului de ședințe.',
+      answer: 'Numărul de ședințe diferă de la o persoană la alta, în funcție de zona tratată, culoarea și grosimea firului de păr, precum și de ciclul natural de creștere a pilozității. La consultația inițială, stabilim împreună un plan personalizat și o estimare realistă a numărului de ședințe.',
     },
     {
       question: 'Este epilarea definitivă potrivită pentru toate tipurile de piele?',
@@ -31,22 +31,22 @@ const faqData: Record<string, { question: string; answer: string }[]> = {
       answer: 'Recomandările de pregătire și îngrijire post-ședință sunt explicate în detaliu la consultație, adaptate zonei tratate și tipului tău de piele.',
     },
   ],
-  'protocoale-faciale': [
+  'tratamente-faciale': [
     {
       question: 'Cum aleg tratamentul facial potrivit pentru tenul meu?',
-      answer: 'Fiecare protocol facial este personalizat în funcție de nevoile reale ale pielii tale. Recomandăm o analiză prealabilă — fie prin consultație directă, fie cu Skin Analyzer — pentru a identifica exact ce are nevoie tenul tău înainte de a alege tratamentul.',
+      answer: 'Fiecare tratament facial este personalizat în funcție de nevoile reale ale pielii tale. Recomandăm o analiză prealabilă — fie prin consultație directă, fie cu Skin Analyzer — pentru a identifica exact ce are nevoie tenul tău înainte de a alege tratamentul.',
     },
     {
       question: 'Este necesară o analiză a pielii înainte de tratament?',
-      answer: 'Da, o evaluare corectă a pielii este esențială pentru a alege protocolul potrivit. Poți opta pentru o consultație clasică sau pentru o analiză detaliată cu Skin Analyzer, tehnologie disponibilă în cabinet.',
+      answer: 'Da, o evaluare corectă a pielii este esențială pentru a alege tratamentul potrivit. Poți opta pentru o consultație clasică sau pentru o analiză detaliată cu Skin Analyzer, tehnologie disponibilă în cabinet.',
     },
     {
-      question: 'Pentru ce probleme ale pielii sunt potrivite protocoalele faciale?',
-      answer: 'Protocoalele noastre sunt construite pentru hidratare profundă, reducerea imperfecțiunilor, stimularea colagenului și un efect vizibil de luminozitate a tenului, adaptate fiecărui tip de piele.',
+      question: 'Pentru ce probleme ale pielii sunt potrivite tratamentele faciale?',
+      answer: 'Tratamentele noastre sunt construite pentru hidratare profundă, reducerea imperfecțiunilor, stimularea colagenului și un efect vizibil de luminozitate a tenului, adaptate fiecărui tip de piele.',
     },
     {
       question: 'Cât de des este recomandat un tratament facial?',
-      answer: 'Frecvența depinde de tipul de protocol ales și de obiectivul urmărit. La consultație primești un plan personalizat, cu recomandări clare privind intervalul dintre ședințe.',
+      answer: 'Frecvența depinde de tipul de tratament ales și de obiectivul urmărit. La consultație primești un plan personalizat, cu recomandări clare privind intervalul dintre ședințe.',
     },
   ],
 };
@@ -96,7 +96,7 @@ function FAQSection({ slug }: { slug: string }) {
 }
 
 const metaDescriptions: Record<string, string> = {
-  'protocoale-faciale': 'Protocoale faciale personalizate în Brașov — hidratare profundă, tratament acnee, microneedling, peeling și rejuvenare. Roxana Ica Aesthetic, Str. Dihamului 16A.',
+  'tratamente-faciale': 'Tratamente faciale personalizate în Brașov — hidratare profundă, tratament acnee, microneedling, peeling și rejuvenare. Roxana Ica Aesthetic, Str. Dihamului 16A.',
   'epilare-definitiva': 'Epilare definitivă cu Diodă Laser 4 lungimi de undă în Brașov. Reducere progresivă a pilozității, cu parametri adaptați tipului de piele. Roxana Ica Aesthetic.',
   'remodelare-corporala': 'Remodelare corporală cu LipoShape Pro în Brașov — cavitație, vacuum și radiofrecvență pentru reducerea celulitei și a grăsimii localizate. Roxana Ica Aesthetic.',
   'electrostimulare': 'Electrostimulare musculară în Brașov — tonifiere și definire profundă, recuperare post-partum, reducerea flacidității. Roxana Ica Aesthetic, Dihamului 16A.',
@@ -111,23 +111,23 @@ const metaDescriptions: Record<string, string> = {
 // Servicii înrudite per pagină — internal linking contextual, grupate logic
 // (tratamente faciale între ele, tratamente corporale între ele).
 const relatedServicesMap: Record<string, { slug: string; text: string }[]> = {
-  'protocoale-faciale': [
+  'tratamente-faciale': [
     { slug: 'skin-analyzer', text: 'Nu știi exact ce are nevoie tenul tău? Descoperă Skin Analyzer — analiză facială avansată înainte de a alege tratamentul.' },
     { slug: 'ipl', text: 'Pentru pete pigmentare sau roșeață persistentă, vezi și tratamentele IPL.' },
   ],
   'skin-analyzer': [
-    { slug: 'protocoale-faciale', text: 'Ai rezultatele analizei? Vezi Protocoalele Faciale potrivite pentru tenul tău.' },
+    { slug: 'tratamente-faciale', text: 'Ai rezultatele analizei? Vezi pagina Tratamente Faciale, cu opțiunile potrivite pentru tenul tău.' },
   ],
   'ipl': [
-    { slug: 'protocoale-faciale', text: 'Pentru îngrijire completă a tenului, descoperă și Protocoalele Faciale.' },
+    { slug: 'tratamente-faciale', text: 'Pentru îngrijire completă a tenului, descoperă și pagina Tratamente Faciale.' },
     { slug: 'laser-yag', text: 'Pentru acnee activă sau pete mai persistente, vezi și Laser Nd:YAG.' },
   ],
   'laser-yag': [
-    { slug: 'protocoale-faciale', text: 'Pentru un plan complet de îngrijire a tenului, vezi și Protocoalele Faciale.' },
+    { slug: 'tratamente-faciale', text: 'Pentru un plan complet de îngrijire a tenului, vezi și pagina Tratamente Faciale.' },
     { slug: 'ipl', text: 'Pentru uniformizarea generală a tenului, descoperă și tratamentele IPL.' },
   ],
   'plasma-fusion': [
-    { slug: 'protocoale-faciale', text: 'Pentru regenerarea și hidratarea tenului, vezi și Protocoalele Faciale.' },
+    { slug: 'tratamente-faciale', text: 'Pentru regenerarea și hidratarea tenului, vezi și pagina Tratamente Faciale.' },
   ],
   'remodelare-corporala': [
     { slug: 'electrostimulare', text: 'Pentru tonifiere musculară în completare, descoperă și Electrostimularea.' },
@@ -168,7 +168,7 @@ function RelatedServices({ slug }: { slug: string }) {
 }
 
 // Paginile pe care fiecare tratament are ancoră proprie (linkurile din „De ce are nevoie pielea ta?” duc la ele).
-const ANCHOR_PAGES = new Set(['protocoale-faciale', 'ipl', 'laser-yag']);
+const ANCHOR_PAGES = new Set(['tratamente-faciale', 'ipl', 'laser-yag']);
 
 // Un rând din lista de prețuri: denumire + explicație în română + durată, preț, descriere, mențiune.
 function PriceRow({ item, anchor }: { item: PriceItem; anchor: boolean }) {
@@ -281,7 +281,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       'estetică Brașov',
       'Roxana Ica Aesthetic',
       'Dihamului 16A Brașov',
-      ...( slug === 'protocoale-faciale' ? [
+      ...( slug === 'tratamente-faciale' ? [
         'tratament facial Brașov', 'microneedling Brașov', 'peeling chimic Brașov',
         'hidratare ten Brașov', 'tratament acnee Brașov', 'rejuvenare ten Brașov',
         'BioRePeel Brașov', 'carboxy terapie Brașov', 'curățare ten Brașov',
@@ -627,7 +627,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      {/* Beneficii */}
+      {/* Beneficii — nu și pe Tratamente Faciale, unde pagina e deja lungă (cerut 12 dec 2026) */}
+      {slug !== 'tratamente-faciale' && (
       <section className="py-20 px-6 bg-[#F8F6F2]">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl text-[#4A403A] mb-10 text-center" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300 }}>
@@ -645,18 +646,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+      )}
 
       {/* Servicii înrudite — internal linking contextual */}
       <RelatedServices slug={slug} />
 
       {/* Before & After */}
-      {(slug === 'protocoale-faciale' || slug === 'remodelare-corporala') && <BeforeAfterCarousel slug={slug} />}
+      {(slug === 'tratamente-faciale' || slug === 'remodelare-corporala') && <BeforeAfterCarousel slug={slug} />}
 
       {/* Ghid IPL vs Laser Nd:YAG — accesibil din ambele pagini */}
       {(slug === 'ipl' || slug === 'laser-yag') && <IplLaserGuideCard />}
 
       {/* Navigare după nevoile pielii, înaintea listei complete de tratamente */}
-      {slug === 'protocoale-faciale' && <SkinNeeds currentPage={slug} />}
+      {slug === 'tratamente-faciale' && <SkinNeeds currentPage={slug} />}
 
       {/* Prețuri */}
       {prices && (

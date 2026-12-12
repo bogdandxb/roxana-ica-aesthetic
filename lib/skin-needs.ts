@@ -1,7 +1,7 @@
-// Secțiunea „De ce are nevoie pielea ta?” de pe pagina Protocoale Faciale.
+// Secțiunea „De ce are nevoie pielea ta?” de pe pagina Tratamente Faciale.
 // Fiecare tratament trimite la tratamentul existent din lista de prețuri (pagina + ancora lui) — nu se creează pagini noi.
 // `item` = denumirea EXACTĂ din lib/services.ts (tratament sau grup de tratamente), ca să găsim prețul și ancora.
-// Fără `item` → text simplu, fără link (ex. protocoale de calmare care nu au preț separat).
+// Fără `item` → text simplu, fără link (ex. tratamente de calmare care nu au preț separat).
 
 export interface SkinNeedTreatment {
   label: string;
@@ -18,19 +18,19 @@ export interface SkinNeed {
 }
 
 export const SKIN_NEEDS_INTRO =
-  'Fiecare piele are particularități și nevoi diferite. Descoperă protocoalele profesionale în funcție de obiectivele tale, iar în urma evaluării cutanate vom stabili împreună abordarea potrivită.';
+  'Fiecare piele are particularități și nevoi diferite. Descoperă tratamentele profesionale potrivite obiectivelor tale, iar în urma evaluării cutanate vom stabili împreună abordarea potrivită.';
 
 export const SKIN_NEEDS_DISCLAIMER =
-  'Selecția tratamentelor este orientativă. Protocolul final se stabilește în urma evaluării cutanate.';
+  'Selecția tratamentelor este orientativă. Tratamentul final se stabilește în urma evaluării cutanate.';
 
-const PF = 'protocoale-faciale';
+const PF = 'tratamente-faciale';
 
 export const skinNeeds: SkinNeed[] = [
   {
     id: 'acnee',
     title: 'Acnee și imperfecțiuni',
     treatments: [
-      { label: 'Acne Control Protocol', page: PF, item: 'Acne Control Protocol' },
+      { label: 'Acne Control Treatment', page: PF, item: 'Acne Control Treatment' },
       { label: 'IPL Acne Therapy', page: 'ipl', item: 'IPL Acne Therapy' },
       { label: 'Laser Acne Therapy', page: 'laser-yag', item: 'Laser Acne Therapy' },
       { label: 'Carbon Laser Detox', page: 'laser-yag', item: 'Carbon Laser Detox (Hollywood Peel)' },
@@ -57,8 +57,7 @@ export const skinNeeds: SkinNeed[] = [
       { label: 'Skin Reset Hydration', page: PF, item: 'Skin Reset Hydration' },
       { label: 'Facial Glow Ritual', page: PF, item: 'Facial Glow Ritual' },
       { label: 'Carboxy Revital Therapy', page: PF, item: 'Carboxy Revital Therapy' },
-      { label: 'Bioline VITA+', page: PF, item: 'VITA+ | Nutriție Intensă & Revitalizare' },
-      { label: 'Bioline ENERGY', page: PF, item: 'ENERGY | Revitalizare & Luminozitate' },
+      { label: 'Bioline VITA+ & ENERGY', page: PF, item: 'VITA+ & ENERGY | Nutriție & Revitalizare' },
       { label: 'Dermaplaning Premium', page: PF, item: 'Dermaplaning Premium' },
       { label: 'Biorevitalizare Personalizată', page: PF, item: 'Biorevitalizare Personalizată' },
     ],
@@ -85,7 +84,7 @@ export const skinNeeds: SkinNeed[] = [
       { label: 'Spongilla Fusion Duo', page: PF, item: 'Spongilla Fusion Duo', hint: 'pentru pielea sensibilă stabilă, după evaluare' },
       { label: 'IPL Vascular Therapy', page: 'ipl', item: 'IPL Vascular Therapy' },
       { label: 'IPL Rosacea Control', page: 'ipl', item: 'IPL Rosacea Control' },
-      { label: 'Protocoale personalizate de calmare și susținere a barierei cutanate' },
+      { label: 'Tratamente personalizate de calmare și susținere a barierei cutanate' },
     ],
   },
   {
@@ -106,4 +105,4 @@ export const skinNeeds: SkinNeed[] = [
 
 // Mesajul precompletat pentru butonul „Începem cu o evaluare”.
 export const EVALUARE_WHATSAPP_URL =
-  'https://wa.me/40771569093?text=' + encodeURIComponent('Bună, Roxana! Aș dori o evaluare a pielii, ca să aflu ce protocol mi se potrivește.');
+  'https://wa.me/40771569093?text=' + encodeURIComponent('Bună, Roxana! Aș dori o evaluare a pielii, ca să aflu ce tratament mi se potrivește.');

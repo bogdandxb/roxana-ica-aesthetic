@@ -13,6 +13,17 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/api/chat': ['./knowledge/**/*'],
   },
+  // Pagina „Protocoale Faciale” a devenit „Tratamente Faciale” (12 dec 2026).
+  // Adresa veche duce permanent (301) la cea nouă, ca linkurile vechi și poziția din Google să nu se piardă.
+  async redirects() {
+    return [
+      {
+        source: '/servicii/protocoale-faciale',
+        destination: '/servicii/tratamente-faciale',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
