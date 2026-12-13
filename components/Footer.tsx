@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { services } from '@/lib/services';
+import { services, serviceHref } from '@/lib/services';
 
 export default function Footer() {
   return (
@@ -65,7 +65,7 @@ export default function Footer() {
         <div className="flex flex-col gap-4">
           <p className="text-[#C6A769] tracking-[0.2em] text-sm uppercase mb-1" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>Servicii</p>
           {services.map(s => (
-            <Link key={s.id} href={`/servicii/${s.slug}`}
+            <Link key={s.id} href={serviceHref(s.slug)}
               className="text-[#D8B7A6] hover:text-[#C6A769] transition-colors text-sm tracking-wide"
               style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
               {s.title}

@@ -39,13 +39,14 @@ export default function PoliticaConfidentialitate() {
 
             <div className="flex flex-col gap-3">
               <h2 className="text-[#4A403A] text-xl" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 400 }}>2. Ce date colectăm</h2>
-              <p>Site-ul nu are un formular de contact. Colectăm date doar în situațiile de mai jos:</p>
+              <p>Colectăm date doar în situațiile de mai jos:</p>
               <ul className="flex flex-col gap-2 pl-4">
                 {[
                   'Când ne scrieți pe WhatsApp, ne sunați sau ne trimiteți un e-mail: numele, numărul de telefon sau adresa de e-mail și conținutul mesajului.',
                   'Când completați un chestionar de pe site (chestionarul despre piele, evaluarea pielii, auditul pentru cosmeticiene): numele, numărul de telefon, e-mailul (dacă îl completați), vârsta și răspunsurile date. Răspunsurile despre piele, rutina de îngrijire și stilul de viață pot include informații legate de sănătatea pielii.',
+                  'Când trimiteți formularul de interes pentru programul de mentorat: numele și prenumele, numărul de telefon, e-mailul, localitatea, profilul de Instagram (dacă îl completați), etapa profesională, direcțiile de dezvoltare alese, obiectivul descris și pagina de pe care ați ajuns pe site (dacă este disponibilă).',
                   'Când folosiți asistentul virtual (chat) de pe site: mesajele scrise sunt transmise furnizorului serviciului de inteligență artificială doar pentru a genera răspunsul. Conversațiile nu sunt salvate de noi.',
-                  'Statistici anonime despre chestionare (de exemplu, câte persoane l-au început sau terminat), fără date care să vă identifice.',
+                  'Statistici anonime despre chestionare și despre pagina de mentorat (de exemplu, câte persoane au vizitat pagina, au deschis formularul sau au apăsat butonul WhatsApp), fără cookie-uri și fără date care să vă identifice.',
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span className="text-[#C6A769] flex-shrink-0 mt-0.5">◇</span>
@@ -58,14 +59,14 @@ export default function PoliticaConfidentialitate() {
             <div className="flex flex-col gap-3">
               <h2 className="text-[#4A403A] text-xl" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 400 }}>3. De ce colectăm aceste date</h2>
               <p>
-                Folosim datele pentru a vă răspunde, pentru a stabili programări, pentru a vă recomanda tratamentul potrivit pe baza răspunsurilor din chestionare și pentru a vă contacta în legătură cu analiza solicitată. Nu folosim datele în scopuri de marketing fără consimțământul dumneavoastră explicit.
+                Folosim datele pentru a vă răspunde, pentru a stabili programări, pentru a vă recomanda tratamentul potrivit pe baza răspunsurilor din chestionare pentru a vă contacta în legătură cu analiza solicitată și, dacă ați trimis formularul de mentorat, pentru a vă contacta în vederea discuției individuale solicitate. Nu folosim datele în scopuri de marketing fără consimțământul dumneavoastră explicit.
               </p>
             </div>
 
             <div className="flex flex-col gap-3">
               <h2 className="text-[#4A403A] text-xl" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 400 }}>4. Temeiul legal</h2>
               <p>
-                Prelucrarea se bazează pe consimțământul dumneavoastră (art. 6 alin. 1 lit. a din Regulamentul GDPR 679/2016), exprimat prin bifarea acordului la trimiterea chestionarului, iar pentru informațiile legate de sănătatea pielii, pe consimțământul explicit (art. 9 alin. 2 lit. a). Pentru programări, temeiul este și efectuarea demersurilor solicitate de dumneavoastră înainte de un tratament (art. 6 alin. 1 lit. b). Vă puteți retrage consimțământul oricând.
+                Prelucrarea se bazează pe consimțământul dumneavoastră (art. 6 alin. 1 lit. a din Regulamentul GDPR 679/2016), exprimat prin bifarea acordului la trimiterea chestionarului sau a formularului de mentorat, iar pentru informațiile legate de sănătatea pielii, pe consimțământul explicit (art. 9 alin. 2 lit. a). Pentru programări, temeiul este și efectuarea demersurilor solicitate de dumneavoastră înainte de un tratament (art. 6 alin. 1 lit. b). Vă puteți retrage consimțământul oricând.
               </p>
             </div>
 

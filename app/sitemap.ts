@@ -1,12 +1,12 @@
 import { MetadataRoute } from 'next';
-import { services } from '@/lib/services';
+import { services, serviceHref } from '@/lib/services';
 import { articles } from '@/lib/blog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.roxanaicaaesthetic.com';
 
   const servicePages = services.map(service => ({
-    url: `${baseUrl}/servicii/${service.slug}`,
+    url: `${baseUrl}${serviceHref(service.slug)}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.8,

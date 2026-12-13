@@ -1,3 +1,5 @@
+import { MENTORAT_PATH } from './mentorat';
+
 export interface Service {
   id: string;
   title: string;
@@ -31,8 +33,13 @@ export const serviceHints: Record<string, string> = {
   'remodelare-corporala': 'celulită și grăsime localizată',
   'electrostimulare': 'tonifierea mușchilor',
   'recuperare-terapie': 'Tecar și masaj G5',
-  'mentorat-cursuri': 'formare pentru cosmeticiene',
+  'mentorat-cursuri': 'cosmetică, business și marketing · 3 luni',
 };
+
+// Mentoratul are pagină proprie din dec. 2026 (adresa veche /servicii/mentorat-cursuri face redirect)
+export function serviceHref(slug: string) {
+  return slug === 'mentorat-cursuri' ? MENTORAT_PATH : `/servicii/${slug}`;
+}
 
 export function groupedServices() {
   const used = new Set(serviceGroups.flatMap(g => g.slugs));
@@ -196,9 +203,9 @@ export const services: Service[] = [
   },
   {
     id: 'mentorat-cursuri',
-    title: 'Mentorat & Cursuri',
-    subtitle: 'Formare profesională pentru cosmeticieni',
-    description: 'Program intensiv de 6 săptămâni dedicat cosmeticienilor cu diplomă care vor să lucreze corect, sigur și argumentat în cabinet. Înveți să înțelegi pielea în profunzime și să construiești protocoale personalizate pe modele reale.',
+    title: 'Mentorat Personalizat 1:1',
+    subtitle: 'Cosmetică, business și marketing · 3 luni',
+    description: 'Program individual de 3 luni pentru cosmeticiene: educație și expertiză profesională, business și strategie, marketing și vizibilitate, dezvoltare antreprenorială. Gândește ca un cosmetolog. Construiește ca un antreprenor.',
     benefits: ['Analiză și anamneză reală a pielii', 'Protocoale personalizate per client', 'Lucru pe modele reale cu afecțiuni diferite', 'Aparatură de ultimă generație'],
     slug: 'mentorat-cursuri',
     image: '/images/servicii/mentorat.jpg',
@@ -404,11 +411,6 @@ export const pricesData: Record<string, { singleTitle?: string; durationNote?: s
         price: '—',
         description: 'În cazul în care alegi să continui cu un tratament facial, analiza și consultația sunt incluse în acesta, fără cost suplimentar.',
       },
-    ],
-  },
-  'mentorat-cursuri': {
-    single: [
-      { name: 'Mentorat Profesional – 6 săptămâni', price: 'La cerere', description: 'Program intensiv complet: anatomia pielii, anamneză reală, protocoale personalizate, lucru pe modele reale, aparatură avansată și construirea imaginii profesionale online.' },
     ],
   },
   'recuperare-terapie': {

@@ -216,8 +216,8 @@ function ResultView({ score }: { score: ScoreResult }) {
             Vreau o evaluare personalizată
           </a>
           <div style={{ marginTop: 20 }}>
-            <Link href="/servicii/mentorat-cursuri" style={{ fontSize: 12, color: '#7A6F66', fontFamily: 'var(--font-montserrat)', textDecoration: 'underline' }}>
-              ← Înapoi la Mentorat &amp; Cursuri
+            <Link href="/mentorat-cosmetica-business-marketing" style={{ fontSize: 12, color: '#7A6F66', fontFamily: 'var(--font-montserrat)', textDecoration: 'underline' }}>
+              ← Înapoi la Mentorat
             </Link>
           </div>
         </div>
@@ -334,7 +334,7 @@ export default function AuditCosmeticaPage() {
             Începe auditul
           </button>
           <div style={{ marginTop: 24 }}>
-            <Link href="/servicii/mentorat-cursuri" style={{ fontSize: 12, color: '#9A8F84', fontFamily: 'var(--font-montserrat)', textDecoration: 'underline' }}>
+            <Link href="/mentorat-cosmetica-business-marketing" style={{ fontSize: 12, color: '#9A8F84', fontFamily: 'var(--font-montserrat)', textDecoration: 'underline' }}>
               ← Înapoi
             </Link>
           </div>

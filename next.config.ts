@@ -22,6 +22,12 @@ const nextConfig: NextConfig = {
         destination: '/servicii/tratamente-faciale',
         permanent: true,
       },
+      // Mentoratul are pagină proprie din decembrie 2026 (program nou de 3 luni)
+      {
+        source: '/servicii/mentorat-cursuri',
+        destination: '/mentorat-cosmetica-business-marketing',
+        permanent: true,
+      },
     ];
   },
 };

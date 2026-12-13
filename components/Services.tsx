@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { services } from '@/lib/services';
+import { services, serviceHref } from '@/lib/services';
 
 export default function Services() {
   return (
@@ -28,7 +28,7 @@ export default function Services() {
             return (
             <Link
               key={service.id}
-              href={`/servicii/${service.slug}`}
+              href={serviceHref(service.slug)}
               className={`group flex ${band ? 'col-span-3 flex-row md:col-span-1 md:flex-col' : 'flex-col'} overflow-hidden bg-[#F8F6F2] border border-[#E8E1D8] hover:border-[#B8952A] transition-all duration-300 cursor-pointer`}
               style={{ boxShadow: '0 2px 20px rgba(74,64,58,0.06)' }}
             >
@@ -84,7 +84,8 @@ export default function Services() {
                   {service.description}
                 </p>
                 <div className="hidden md:flex items-center gap-2 text-[#B8952A] text-sm tracking-widest uppercase group-hover:gap-4 transition-all mt-2" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
-                  <span>Detalii & Prețuri</span>
+                  {/* Prețul mentoratului nu se afișează public */}
+                  <span>{band ? 'Descoperă programul' : 'Detalii & Prețuri'}</span>
                   <span>→</span>
                 </div>
               </div>

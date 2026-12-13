@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { groupedServices, serviceHints } from '@/lib/services';
+import { groupedServices, serviceHints, serviceHref } from '@/lib/services';
+import { MENTORAT_PATH } from '@/lib/mentorat';
 
 const groups = groupedServices();
 
@@ -33,18 +34,18 @@ export default function Navigation() {
           <span className="text-[#C6A769] tracking-[0.3em] text-sm uppercase" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600 }}>
             Aesthetic
           </span>
-          <span className="text-[#7A6F66] tracking-[0.08em] text-xs hidden md:block mt-0.5" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
+          <span className="text-[#7A6F66] tracking-[0.08em] text-xs hidden 2xl:block mt-0.5" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
             Trainer autorizat · Expert în tratamente avansate de estetică
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden md:flex items-center gap-5 xl:gap-7 2xl:gap-10">
 
           {/* Servicii dropdown */}
           <div className="relative">
             <button
-              className="text-[#4A403A] tracking-[0.12em] text-sm uppercase hover:text-[#C6A769] transition-colors flex items-center gap-1"
+              className="text-[#4A403A] tracking-[0.12em] text-xs xl:text-sm uppercase whitespace-nowrap hover:text-[#C6A769] transition-colors flex items-center gap-1"
               style={{ fontFamily: 'var(--font-montserrat)' }}
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
@@ -70,7 +71,7 @@ export default function Navigation() {
                       {g.items.map(s => (
                         <Link
                           key={s.id}
-                          href={`/servicii/${s.slug}`}
+                          href={serviceHref(s.slug)}
                           className="block px-3 py-2 hover:bg-[#E8E1D8] transition-colors group"
                           style={{ fontFamily: 'var(--font-montserrat)' }}
                         >
@@ -97,7 +98,7 @@ export default function Navigation() {
           {/* Blog dropdown */}
           <div className="relative">
             <button
-              className="text-[#4A403A] tracking-[0.12em] text-sm uppercase hover:text-[#C6A769] transition-colors flex items-center gap-1"
+              className="text-[#4A403A] tracking-[0.12em] text-xs xl:text-sm uppercase whitespace-nowrap hover:text-[#C6A769] transition-colors flex items-center gap-1"
               style={{ fontFamily: 'var(--font-montserrat)' }}
               onMouseEnter={() => setBlogOpen(true)}
               onMouseLeave={() => setBlogOpen(false)}
@@ -144,15 +145,23 @@ export default function Navigation() {
 
           <Link
             href="/video"
-            className="text-[#4A403A] tracking-[0.12em] text-sm uppercase hover:text-[#C6A769] transition-colors"
+            className="text-[#4A403A] tracking-[0.12em] text-xs xl:text-sm uppercase whitespace-nowrap hover:text-[#C6A769] transition-colors"
             style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}
           >
             Video
           </Link>
 
           <Link
+            href={MENTORAT_PATH}
+            className="text-[#4A403A] tracking-[0.12em] text-xs xl:text-sm uppercase whitespace-nowrap hover:text-[#C6A769] transition-colors"
+            style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}
+          >
+            Mentorat
+          </Link>
+
+          <Link
             href="/chestionar"
-            className="text-[#4A403A] tracking-[0.12em] text-sm uppercase hover:text-[#C6A769] transition-colors"
+            className="text-[#4A403A] tracking-[0.12em] text-xs xl:text-sm uppercase whitespace-nowrap hover:text-[#C6A769] transition-colors"
             style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}
           >
             Chestionar
@@ -162,7 +171,7 @@ export default function Navigation() {
             <a
               key={item}
               href={`/#${item.toLowerCase()}`}
-              className="text-[#4A403A] tracking-[0.12em] text-sm uppercase hover:text-[#C6A769] transition-colors"
+              className="text-[#4A403A] tracking-[0.12em] text-xs xl:text-sm uppercase whitespace-nowrap hover:text-[#C6A769] transition-colors"
               style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}
             >
               {item}
@@ -171,7 +180,7 @@ export default function Navigation() {
 
           <a
             href="/#contact"
-            className="btn-gold text-[10px]"
+            className="btn-gold text-[10px] whitespace-nowrap"
             style={{ fontFamily: 'var(--font-montserrat)' }}
           >
             Programează-te
@@ -220,7 +229,7 @@ export default function Navigation() {
                     {g.items.map(s => (
                       <Link
                         key={s.id}
-                        href={`/servicii/${s.slug}`}
+                        href={serviceHref(s.slug)}
                         className="flex flex-col hover:text-[#C6A769] transition-colors"
                         style={{ fontFamily: 'var(--font-montserrat)' }}
                         onClick={() => setMenuOpen(false)}
@@ -254,6 +263,7 @@ export default function Navigation() {
             Blog — The Skin Edit
           </Link>
           <Link href="/video" className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Video</Link>
+          <Link href={MENTORAT_PATH} className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Mentorat</Link>
           <Link href="/chestionar" className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Chestionar</Link>
           <a href="/#despre" className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Despre</a>
           <a href="/#recenzii" className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Recenzii</a>
