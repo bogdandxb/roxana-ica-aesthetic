@@ -44,7 +44,7 @@ const jsonLd = [
     description: DESCRIPTION,
     url: MENTORAT_URL,
     image: 'https://www.roxanaicaaesthetic.com/images/servicii/mentorat.jpg',
-    areaServed: { '@type': 'City', name: 'Brașov' },
+    areaServed: [{ '@type': 'City', name: 'Brașov' }, { '@type': 'Country', name: 'România' }],
     provider: {
       '@type': 'BeautySalon',
       name: 'Roxana Ica Aesthetic',
@@ -259,7 +259,7 @@ export default function MentoratPage() {
         <section className="bg-[#E8E1D8] py-14 md:py-20 px-4 md:px-6">
           <div className="max-w-4xl mx-auto">
             <div className="flex flex-col items-center text-center gap-4 mb-8 md:mb-10">
-              <Eyebrow>Cosmetică · Business · Marketing</Eyebrow>
+              <Eyebrow>Business în cosmetică · Marketing pentru saloane de cosmetică</Eyebrow>
               <h2 className="text-4xl md:text-5xl text-[#4A403A]!" style={{ ...c, fontWeight: 300 }}>
                 Patru direcții. <em style={{ fontWeight: 400 }}>O singură viziune.</em>
               </h2>
@@ -353,6 +353,9 @@ export default function MentoratPage() {
             </div>
             <p className="text-2xl md:text-3xl text-[#4A403A]! text-center leading-snug max-w-3xl" style={{ ...c, fontWeight: 400, fontStyle: 'italic' }}>
               Nu contează doar unde te afli astăzi. Contează ceea ce îți dorești să construiești.
+            </p>
+            <p className="text-[#7A6F66] text-sm text-center tracking-wide" style={{ ...m, fontWeight: 400 }}>
+              Mentoratul este deschis cosmeticienelor din Brașov și din toată România.
             </p>
           </div>
         </section>
