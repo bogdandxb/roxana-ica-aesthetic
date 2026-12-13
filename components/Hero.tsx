@@ -24,10 +24,10 @@ export default function Hero() {
         <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-[#D8B7A6] opacity-10 blur-3xl" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center pt-[46vh] pb-16 md:pt-24 md:pb-0">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center pt-[46vh] pb-16 md:pt-32 md:pb-10">
 
         {/* Text */}
-        <div className="flex flex-col items-start gap-8">
+        <div className="flex flex-col items-start gap-8 md:gap-5">
           <div className="flex items-center gap-4">
             <div className="gold-line" />
             <span className="text-[#B8952A] tracking-[0.25em] text-sm uppercase" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
@@ -35,7 +35,7 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-6xl lg:text-7xl leading-tight text-[#1a1a1a] md:text-[#4A403A]" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300 }}>
+          <h1 className="text-5xl md:text-6xl lg:text-[4.25rem] leading-tight md:leading-[1.08] text-[#1a1a1a] md:text-[#4A403A]" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300 }}>
             Roxana Ica<br />
             <span className="italic" style={{ background: 'linear-gradient(135deg, #C9A84C, #8B6914)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
               Aesthetic
@@ -52,7 +52,7 @@ export default function Hero() {
             Tratamente avansate, construite pe expertiză și înțelegerea profundă a pielii, susținute de tehnologii de ultimă generație, pentru rezultate vizibile și o piele care evoluează în timp.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 mt-2">
+          <div className="flex flex-col sm:flex-row gap-4 mt-2 md:mt-1">
             <a href="#contact" className="btn-gold" style={{ fontFamily: 'var(--font-montserrat)' }}>
               Programează-te
             </a>
@@ -64,7 +64,7 @@ export default function Hero() {
           {/* Skin Analyzer gratuit — informație importantă, scoasă în evidență */}
           <Link
             href="/servicii/skin-analyzer"
-            className="group w-full max-w-md border border-[#C6A769] bg-white/70 px-5 py-4 flex items-start gap-3 hover:bg-white transition-colors"
+            className="group w-full max-w-md border border-[#C6A769] bg-white/70 px-5 py-4 md:py-3 flex items-start gap-3 hover:bg-white transition-colors"
           >
             <span className="text-[#C6A769] text-lg leading-none mt-0.5">✦</span>
             <span className="text-[#4A403A] text-sm leading-snug" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
@@ -75,7 +75,7 @@ export default function Hero() {
           </Link>
 
           {/* Stats: rating Google, personalizare, adresă */}
-          <div className="grid grid-cols-3 gap-4 md:gap-12 mt-2 pt-8 border-t border-[#E8E1D8] w-full">
+          <div className="grid grid-cols-3 gap-4 md:gap-12 mt-2 md:mt-1 pt-8 md:pt-4 border-t border-[#E8E1D8] w-full">
             <a
               href={GOOGLE_PROFILE_URL}
               target="_blank"
@@ -100,7 +100,7 @@ export default function Hero() {
         {/* Imagine Roxana — doar pe desktop */}
         <div className="relative justify-center md:justify-end hidden md:flex">
           <div
-            className="w-80 h-[520px] md:w-96 md:h-[620px] overflow-hidden relative"
+            className="w-80 h-[520px] md:w-auto md:h-[min(76vh,640px)] md:aspect-[4/5] overflow-hidden relative"
             style={{ boxShadow: '-16px 0 40px rgba(74, 64, 58, 0.2)' }}
           >
             <Image

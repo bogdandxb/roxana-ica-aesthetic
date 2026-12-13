@@ -167,7 +167,15 @@ export default function Navigation() {
             Chestionar
           </Link>
 
-          {['Despre', 'Recenzii', 'Contact'].map(item => (
+          <Link
+            href="/roxana-ica"
+            className="text-[#4A403A] tracking-[0.12em] text-xs xl:text-sm uppercase whitespace-nowrap hover:text-[#C6A769] transition-colors"
+            style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}
+          >
+            Despre mine
+          </Link>
+
+          {['Recenzii', 'Contact'].map(item => (
             <a
               key={item}
               href={`/#${item.toLowerCase()}`}
@@ -265,7 +273,7 @@ export default function Navigation() {
           <Link href="/video" className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Video</Link>
           <Link href={MENTORAT_PATH} className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Mentorat</Link>
           <Link href="/chestionar" className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Chestionar</Link>
-          <a href="/#despre" className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Despre</a>
+          <Link href="/roxana-ica" className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Despre mine</Link>
           <a href="/#recenzii" className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Recenzii</a>
           <a href="/#contact" className="text-[#7A6F66] text-xs uppercase tracking-widest hover:text-[#C6A769] transition-colors" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Contact</a>
           <a href="/#contact" className="btn-gold text-center mt-2 text-[10px]" style={{ fontFamily: 'var(--font-montserrat)' }} onClick={() => setMenuOpen(false)}>Programare</a>

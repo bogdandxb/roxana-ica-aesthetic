@@ -127,7 +127,7 @@ export default function MentoratPage() {
 
       <main>
         {/* 1. HERO */}
-        <section className="relative bg-[#F8F6F2] overflow-hidden md:pt-36 md:pb-24">
+        <section className="relative bg-[#F8F6F2] overflow-hidden md:pt-32 md:pb-12">
           {/* Telefon: poza sus, estompată spre crem */}
           <div className="md:hidden relative h-[62vh] min-h-[420px]">
             <Image
@@ -141,17 +141,17 @@ export default function MentoratPage() {
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-[#F8F6F2]" />
           </div>
 
-          <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-20 items-center">
-            <div className="flex flex-col gap-6 -mt-16 md:mt-0 relative z-10 text-center md:text-left items-center md:items-start">
+          <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+            <div className="flex flex-col gap-6 md:gap-4 -mt-16 md:mt-0 relative z-10 text-center md:text-left items-center md:items-start">
               <Eyebrow>Roxana Ica Aesthetic</Eyebrow>
-              <h1 className="text-[2.6rem] leading-[1.05] md:text-6xl lg:text-7xl text-[#4A403A]" style={{ ...c, fontWeight: 300 }}>
+              <h1 className="text-[2.6rem] leading-[1.05] md:text-5xl lg:text-6xl text-[#4A403A]" style={{ ...c, fontWeight: 300 }}>
                 Mentorat Personalizat <span className="text-[#B8952A]">1:1</span>
               </h1>
               <p className="text-[#4A403A]! text-xs md:text-sm tracking-[0.22em] uppercase leading-relaxed" style={{ ...m, fontWeight: 500 }}>
                 3 luni de dezvoltare profesională și antreprenorială
               </p>
               <div className="gold-line" />
-              <p className="text-2xl md:text-3xl text-[#4A403A]! leading-snug" style={{ ...c, fontWeight: 400, fontStyle: 'italic' }}>
+              <p className="text-2xl md:text-[1.7rem] text-[#4A403A]! leading-snug" style={{ ...c, fontWeight: 400, fontStyle: 'italic' }}>
                 Gândește ca un cosmetolog.<br />Construiește ca un antreprenor.
               </p>
               <p className="text-[#7A6F66] text-[10px] md:text-[11px] tracking-[0.3em] uppercase" style={{ ...m, fontWeight: 500 }}>
@@ -160,16 +160,17 @@ export default function MentoratPage() {
               <p className="text-[#7A6F66] text-sm md:text-base leading-relaxed max-w-md" style={{ ...m, fontWeight: 300 }}>
                 Nu este doar despre ceea ce înveți. Este despre ceea ce construiești.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 mt-2 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row gap-3 mt-2 md:mt-3 w-full sm:w-auto">
                 <OpenFormButton className="btn-gold text-center" style={m}>Programează o discuție individuală</OpenFormButton>
                 <a href="#program" className="btn-outline text-center" style={m}>Descoperă programul</a>
               </div>
             </div>
 
             {/* Calculator: poza în chenar auriu */}
-            <div className="hidden md:block relative">
-              <div className="absolute -top-5 -right-5 w-full h-full border border-[#C6A769]/60" aria-hidden="true" />
-              <div className="relative aspect-[4/5] overflow-hidden">
+            <div className="hidden md:flex justify-end">
+             <div className="relative h-[min(68vh,580px)] aspect-[4/5]">
+              <div className="absolute -top-4 -right-4 w-full h-full border border-[#C6A769]/60" aria-hidden="true" />
+              <div className="relative h-full w-full overflow-hidden">
                 <Image
                   src="/images/servicii/mentorat.jpg"
                   alt="Roxana Ica, mentor în cosmetică, business și marketing, în cabinetul din Brașov"
@@ -179,6 +180,7 @@ export default function MentoratPage() {
                   className="object-cover object-[center_30%]"
                 />
               </div>
+             </div>
             </div>
           </div>
           <div className="h-16 md:hidden" />
@@ -389,6 +391,9 @@ export default function MentoratPage() {
                 Cred în cunoaștere, în respectul pentru profesie și în puterea educației de a transforma o carieră.
               </p>
               <p className="text-3xl text-[#B8952A]! mt-1" style={{ ...c, fontWeight: 400, fontStyle: 'italic' }}>Roxana Ica</p>
+              <Link href="/roxana-ica" className="text-[#B8952A] text-[11px] tracking-[0.22em] uppercase hover:translate-x-1 transition-transform self-start" style={{ ...m, fontWeight: 500 }}>
+                Povestea Roxanei Ica →
+              </Link>
             </div>
           </div>
         </section>

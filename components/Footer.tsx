@@ -37,6 +37,9 @@ export default function Footer() {
           <p className="text-[#D8B7A6] text-sm leading-relaxed" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
             Tratamente avansate, construite pe expertiză și personalizate pentru fiecare piele.
           </p>
+          <Link href="/roxana-ica" className="text-[#C6A769] hover:text-[#E8E1D8] transition-colors text-xs tracking-[0.2em] uppercase" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
+            Despre mine · Roxana Ica →
+          </Link>
 
           {/* Social icons */}
           <div className="flex gap-4 mt-2">

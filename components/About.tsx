@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function About() {
   return (
@@ -8,7 +9,7 @@ export default function About() {
       <div className="relative md:hidden min-h-screen flex items-end">
         <Image
           src="/images/roxana-about2.jpg"
-          alt="Roxana Ica, fondatoarea cabinetului de estetică Roxana Ica Aesthetic din Brașov"
+          alt="Roxana Ica, cosmetolog și fondatoarea Roxana Ica Aesthetic din Brașov"
           fill
           className="object-cover object-center"
           style={{ filter: 'brightness(1.15) contrast(1.05)' }}
@@ -18,16 +19,24 @@ export default function About() {
           <span className="text-[#C6A769] tracking-[0.25em] text-sm uppercase" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
             Despre Mine
           </span>
-          <h2 className="text-4xl text-white leading-tight" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300 }}>
-            Pasiunea pentru<br />
-            <span className="italic">frumusețe autentică</span>
+          <h2 className="text-5xl text-white! leading-tight" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300 }}>
+            Roxana Ica
           </h2>
-          <div className="gold-line" />
-          <p className="text-[#E8E1D8] leading-relaxed text-base" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
-            Sunt Roxana, mamă a doi copii, iar corpul meu a trecut prin transformări reale. Din dorința de a înțelege procesul de slow aging, am urmat formare medicală și m-am specializat în estetică. Fiecare tratament este personalizat pentru rezultate care se văd și se simt.
+          <p className="text-[#C6A769]! text-xl italic -mt-2" style={{ fontFamily: 'var(--font-cormorant)' }}>
+            Cosmetolog. Antreprenor. Formator. Mentor.
           </p>
+          <div className="gold-line" />
+          <p className="text-[#E8E1D8]! leading-relaxed text-base" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
+            Aproape 20 de ani de experiență în business și marketing, dintre care 12 ani în Dubai, într-un mediu internațional al brandurilor premium și de lux. Am ales apoi să construiesc o nouă carieră, pornind de la zero, într-un domeniu care mă fascina: știința pielii.
+          </p>
+          <p className="text-[#E8E1D8]! leading-relaxed text-base" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
+            Așa a luat naștere Roxana Ica Aesthetic, în Brașov.
+          </p>
+          <Link href="/roxana-ica" className="btn-gold text-center text-[10px] self-start" style={{ fontFamily: 'var(--font-montserrat)' }}>
+            Citește povestea mea
+          </Link>
           <blockquote className="border-l border-[#C6A769] pl-4 py-1">
-            <p className="text-white text-xl italic" style={{ fontFamily: 'var(--font-cormorant)' }}>
+            <p className="text-white! text-xl italic" style={{ fontFamily: 'var(--font-cormorant)' }}>
               „Diferența se simte"
             </p>
           </blockquote>
@@ -45,7 +54,7 @@ export default function About() {
               <div className="w-96 h-[650px] overflow-hidden relative">
                 <Image
                   src="/images/roxana-about2.jpg"
-                  alt="Roxana Ica, fondatoarea cabinetului de estetică Roxana Ica Aesthetic din Brașov"
+                  alt="Roxana Ica, cosmetolog și fondatoarea Roxana Ica Aesthetic din Brașov"
                   fill
                   className="object-cover object-center"
                   style={{ filter: 'brightness(1.15) contrast(1.05)' }}
@@ -60,25 +69,30 @@ export default function About() {
             <span className="text-[#C6A769] tracking-[0.25em] text-sm uppercase" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 500 }}>
               Despre Mine
             </span>
-            <h2 className="text-4xl md:text-5xl text-[#4A403A] leading-tight" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300 }}>
-              Pasiunea pentru<br />
-              <span className="italic">frumusețe autentică</span>
+            <h2 className="text-5xl md:text-6xl text-[#4A403A] leading-tight" style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300 }}>
+              Roxana Ica
             </h2>
+            <p className="text-[#B8952A]! text-2xl italic -mt-4" style={{ fontFamily: 'var(--font-cormorant)' }}>
+              Cosmetolog. Antreprenor. Formator. Mentor.
+            </p>
             <div className="gold-line" />
             <p className="text-[#7A6F66] leading-relaxed text-base" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
-              Sunt Roxana, mamă a doi copii, iar corpul meu a trecut prin transformări reale — după sarcini și odată cu înaintarea în vârstă. Din dorința de a înțelege în profunzime procesul de slow aging și de a-mi menține pielea și corpul în echilibru, am început să caut soluții care funcționează cu adevărat.
+              Aproape 20 de ani de experiență în business și marketing, dintre care 12 ani în Dubai, lucrând într-un mediu internațional al brandurilor premium și de lux, mi-au format o perspectivă aparte asupra calității, profesionalismului și experienței oferite clientului.
             </p>
             <p className="text-[#7A6F66] leading-relaxed text-base" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
-              Am ales să urmez formare în domeniul medical pentru a aprofunda aceste cunoștințe, iar mai departe m-am specializat prin cursuri avansate și traininguri dedicate esteticii. Din această combinație între înțelegere teoretică și experiență practică a luat naștere Roxana Ica Aesthetic.
+              Am ales apoi să construiesc o nouă carieră, pornind de la zero, într-un domeniu care mă fascina: știința pielii.
             </p>
             <p className="text-[#7A6F66] leading-relaxed text-base" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
-              Înțeleg pielea și corpul dintr-o perspectivă reală, nu doar teoretică. De aceea, fiecare tratament este personalizat și gândit cu sens — te invit să descoperi o abordare profesionistă, în care fiecare detaliu este gândit pentru rezultate care se văd și se simt.
+              Așa a luat naștere Roxana Ica Aesthetic, în Brașov. Un concept în care știința, tehnologia, atenția pentru detalii și grija autentică pentru oameni se întâlnesc.
             </p>
             <blockquote className="border-l border-[#C6A769] pl-6 py-1">
               <p className="text-[#4A403A] text-xl italic" style={{ fontFamily: 'var(--font-cormorant)' }}>
                 „Diferența se simte"
               </p>
             </blockquote>
+            <Link href="/roxana-ica" className="btn-outline self-start" style={{ fontFamily: 'var(--font-montserrat)' }}>
+              Citește povestea mea
+            </Link>
             <div className="flex flex-wrap gap-6 mt-2">
               {['Tratamente Faciale', 'Epilare Definitivă', 'Remodelare Corporală', 'Laser & IPL', 'Plasma Fusion', 'Electrostimulare', 'Recuperare & Terapie'].map(spec => (
                 <span key={spec} className="text-[#7A6F66] text-sm tracking-wide border-b border-[#C6A769] pb-0.5" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 400 }}>
