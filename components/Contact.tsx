@@ -85,7 +85,7 @@ export default function Contact() {
                   Instagram
                 </a>
                 <a
-                  href="https://www.facebook.com/share/1FdWAuiw7o/"
+                  href="https://www.facebook.com/profile.php?id=100081138745404"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#7A6F66] hover:text-[#C6A769] transition-colors text-xs tracking-widest uppercase border-b border-[#E8E1D8] hover:border-[#C6A769] pb-0.5"

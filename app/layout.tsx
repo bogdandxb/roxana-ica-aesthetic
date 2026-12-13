@@ -98,7 +98,7 @@ const localBusinessSchema = {
   },
   sameAs: [
     "https://www.instagram.com/roxana_ica_aesthetic/",
-    "https://www.facebook.com/share/1FdWAuiw7o/",
+    "https://www.facebook.com/profile.php?id=100081138745404",
     "https://www.tiktok.com/@rox22ro",
   ],
 };
