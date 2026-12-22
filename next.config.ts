@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
         destination: '/mentorat-cosmetica-business-marketing',
         permanent: true,
       },
+      // Skin Intelligence stă pe /chestionar (link deja distribuit pe Instagram)
+      {
+        source: '/skin-intelligence',
+        destination: '/chestionar',
+        permanent: true,
+      },
     ];
   },
 };

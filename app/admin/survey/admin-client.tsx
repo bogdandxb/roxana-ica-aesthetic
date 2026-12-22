@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { SURVEY_QUESTIONS, type SurveyQuestion } from '@/lib/survey-questions';
 import { SECTIONS as AC_SECTIONS, SCALE_LABELS as AC_SCALE_LABELS, nivelFromMedie } from '@/lib/audit-cosmetica';
 import MentoratLeadsAdmin from './mentorat-leads';
+import SkinIntelligenceLeadsAdmin from './skin-intelligence-leads';
 
 const GOLD = '#C6A769';
 const TAUPE = '#4A403A';
@@ -979,7 +980,7 @@ export default function AdminSurveyClient() {
   const [leads, setLeads] = useState<Record<string, string>[]>([]);
   const [loading, setLoading] = useState(false);
   const [period, setPeriod] = useState('all');
-  const [mainTab, setMainTab] = useState<'skin-assessment' | 'survey' | 'audit' | 'audit-cosmetica' | 'mentorat'>('skin-assessment');
+  const [mainTab, setMainTab] = useState<'skin-intelligence' | 'skin-assessment' | 'survey' | 'audit' | 'audit-cosmetica' | 'mentorat'>('skin-intelligence');
   const [auditRecords, setAuditRecords] = useState<Record<string, unknown>[]>([]);
   const [auditSearch, setAuditSearch] = useState('');
   const [auditSelected, setAuditSelected] = useState<Record<string, unknown> | null>(null);
@@ -1112,8 +1113,8 @@ export default function AdminSurveyClient() {
 
         {/* Main tabs */}
         <div className="flex border-b-2 border-[#E8E1D8] mb-8 flex-wrap">
-          {[['skin-assessment', '✦ Skin Assessment'], ['survey', 'Survey'], ['audit', '◈ Audit Profesional 360°'], ['audit-cosmetica', '◆ Audit Nivel Cosmetică'], ['mentorat', '✧ Mentorat – Leads']].map(([k, l]) => (
-            <button key={k} onClick={() => setMainTab(k as 'skin-assessment' | 'survey' | 'audit' | 'audit-cosmetica' | 'mentorat')}
+          {[['skin-intelligence', '✧ Skin Intelligence'], ['skin-assessment', '✦ Skin Assessment'], ['survey', 'Survey (chestionar vechi)'], ['audit', '◈ Audit Profesional 360°'], ['audit-cosmetica', '◆ Audit Nivel Cosmetică'], ['mentorat', '✧ Mentorat – Leads']].map(([k, l]) => (
+            <button key={k} onClick={() => setMainTab(k as 'skin-intelligence' | 'skin-assessment' | 'survey' | 'audit' | 'audit-cosmetica' | 'mentorat')}
               className="px-6 py-4 text-xs uppercase tracking-wide transition-all border-b-2 -mb-0.5"
               style={{ borderColor: mainTab === k ? GOLD : 'transparent', color: mainTab === k ? TAUPE : '#9CA3AF', fontWeight: mainTab === k ? 600 : 400, background: mainTab === k ? 'white' : 'transparent' }}>
               {l}
@@ -1122,6 +1123,8 @@ export default function AdminSurveyClient() {
         </div>
 
         {mainTab === 'skin-assessment' && <SkinAssessmentAdmin password={password} />}
+
+        {mainTab === 'skin-intelligence' && <SkinIntelligenceLeadsAdmin password={password} />}
 
         {mainTab === 'mentorat' && <MentoratLeadsAdmin password={password} />}
 
